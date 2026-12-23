@@ -7,8 +7,8 @@
 - (PC) [CheatEngine Trainer Executable](https://goo.gl/QGURGs)
 - (PC) [CheatEngine Trainer](https://goo.gl/Fy3W7U)
 
-This version only works on Japanese version.  
-(I'll work on LuaScript for US version MMX4 later.)  
+The PCSX-ReRecording and PC versions above only work on the Japanese version.  
+The [BizHawk version](#usage-bizhawk-version-jp--us) works on both Rockman X4 (Japan) and Mega Man X4 (USA), with the same gameplay.  
 
 --------------------------------------
 
@@ -37,6 +37,19 @@ hence, please don't hesitate give it a try if you're interested in MMX4!
 ## Usage
 This mod is implemented for PS version first, then ported to PC version using CheatEngine.  
 I personally suggest PS version for stability issues; there is still a small chance to crash in PC version.  
+
+
+## Usage: BizHawk Version (JP / US)
+Tested on [BizHawk](https://tasvideos.org/BizHawk) 2.11.1 with the Nymashock core.  
+
+(1) Download these four files and keep them in the same folder:  
+`x4boost.lua`, `boost_logo.lua`, `boost_logo_jp.lua`, `boost_logo_us.lua`  
+
+(2) Set the PlayStation BIOS in Config -> Firmware, and open your Rockman X4 (Japan) or Mega Man X4 (USA) disc image.  
+
+(3) Tools -> Lua Console, then open `x4boost.lua`. The game version is detected automatically.  
+You can press CTRL-A to switch on/off the mod anytime, and you can see the status in the Lua Console.  
+The BOOST logo appears on the title and loading screens while the mod is on.  
 
 
 ## Usage: PS Version

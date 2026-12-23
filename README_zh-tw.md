@@ -3,7 +3,7 @@
 - [PS版PCSX-ReRecording+LuaScript下載](https://goo.gl/WNMZVF) 
 - [PS版LuaScript下載](https://goo.gl/f8qz2U) 如果已經有下載過先前版本的可以選這個更新
 
-註：必須搭配日版遊戲使用。
+註：以上版本必須搭配日版遊戲使用。BizHawk版(x4boost.lua)日版、美版皆可使用，遊戲內容相同，請見下方說明。
 
 --------------------------------------
 
@@ -39,6 +39,20 @@ Zero:魟魚(E)→火龍→孔雀→貓頭鷹→蜘蛛→磨菇→海象→獅子
 
 操作方式非常容易，開啟遊戲之後，打開修改器 RMX4BOOST_JP_Ver_20160814.EXE ，(或是安裝Cheat Engine後開啟.CT檔)
 按下Ctrl+A，看到BOOST字樣變紅就可以了。
+
+--------------------------------------
+
+#[BizHawk版] (日版/美版)
+已在BizHawk 2.11.1 (Nymashock核心)測試。
+
+(1) 下載以下四個檔案，並放在同一個資料夾：
+x4boost.lua、boost_logo.lua、boost_logo_jp.lua、boost_logo_us.lua
+
+(2) 在Config->Firmware設定PlayStation BIOS，然後開啟日版Rockman X4或美版Mega Man X4的映像檔。
+
+(3) Tools->Lua Console，開啟x4boost.lua，會自動判斷遊戲版本。
+遊戲進行中可以使用Ctrl+A啟動/取消Boost，狀態會顯示在Lua Console。
+Boost啟動時，標題畫面與讀取畫面會顯示BOOST標誌。
 
 --------------------------------------
 
