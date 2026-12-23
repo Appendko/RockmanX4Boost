@@ -50,6 +50,7 @@ Tested on [BizHawk](https://tasvideos.org/BizHawk) 2.11.1 with the Nymashock cor
 (3) Tools -> Lua Console, then open `x4boost.lua`. The game version is detected automatically.  
 You can press CTRL-A to switch on/off the mod anytime, and you can see the status in the Lua Console.  
 The BOOST logo appears on the title and loading screens while the mod is on.  
+Press CTRL-L for **lights out**: floors and walls become invisible, the far background stays. It starts off, and works with or without BOOST.  
 
 
 ## Usage: PS Version

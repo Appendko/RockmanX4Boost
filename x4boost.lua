@@ -10,11 +10,11 @@ local BOOST_LOGO = true           -- show the BOOST logo on the title and loadin
 local JP = {
   name = "Rockman X4 (Japan)",
   player_hp = 0x141A04, player_vis = 0x1419AB, player_vis2 = 0x141A34,
-  bg_front = 0x141A93, bg_mid = 0x141AE7, scroll = 0x141AD7,
+  bg_front = 0x141A93, bg_mid = 0x141AE7, bg_far = 0x141B3B, scroll = 0x141AD7,
   enemies = 0x13BFB0,            -- 13 enemy records of 0x9C bytes
   shots = 0x13F408,              -- enemy shots / parts, 0x9C bytes each
   fire_a = 0x14308C, fire_b = 0x14326C,   -- Volcano fireball timers, 0x30 apart
-  stage = 0x172284, area = 0x172285, checkpoint = 0x172295,
+  state = 0x172278, stage = 0x172284, area = 0x172285, checkpoint = 0x172295,
   max_hp = 0x1722BE, tanks = 0x1722D3, tank_e1 = 0x1722D4, tank_e2 = 0x1722D5, tank_w = 0x1722D6,
   id_shift = 0,
 }
@@ -231,10 +231,30 @@ local function boost_frame()
   end
 end
 
+-- Lights out ----------------------------------------------------------------------------------------
+-- From x4boost-turn_off_the_light_V2.lua (2018): floors and walls are hidden, the far background stays.
+local shown = {}                     -- what the game had in each layer switch before we cleared it
+local function lights_on()
+  for a, v in pairs(shown) do
+    if r8(a) == 0 then w8(a, v) end
+    shown[a] = nil
+  end
+end
+local function lights_out()
+  local stage, area = r8(G.stage), r8(G.area)
+  if r8(G.state) ~= 6 or stage > 0x0C then lights_on() return end    -- only while playing a stage
+  local function hide(a)
+    local v = r8(a)
+    if v ~= 0 then shown[a] = v w8(a, 0) end
+  end
+  hide(G.bg_front) hide(G.bg_mid)
+  if stage == 0x02 and area == 1 then hide(G.bg_far) end              -- Snow Base 2: the far layer gives the floor away
+end
+
 -- Main loop ---------------------------------------------------------------------------------------
 print("X4 BOOST - " .. G.name)
-print("Press Ctrl+A to switch ON/OFF.")
-local boost, was_down = true, false
+print("Press Ctrl+A to switch BOOST ON/OFF, Ctrl+L for lights out.")
+local boost, light_off, was_down, was_l = true, false, false, false
 local logo
 if BOOST_LOGO then
   local dir = debug.getinfo(1, "S").source:match("^@(.*[/\\])") or ""
@@ -244,16 +264,30 @@ if BOOST_LOGO then
     event.onexit(function() pcall(logo.update, false) end, "x4boost_logo")
   else print("BOOST logo not loaded: " .. tostring(m)) end
 end
+event.onexit(function() pcall(lights_on) end, "x4boost_light")
 print("BOOST ON, May the E-tanks be with you. GOOD LUCK.")
 while true do
   local k = input.get()
-  local down = k["A"] and (k["Ctrl"] or k["LeftCtrl"] or k["RightCtrl"] or k["control"]) and true or false
+  local ctrl = k["Ctrl"] or k["LeftCtrl"] or k["RightCtrl"] or k["control"]
+  local down, l_down = ctrl and k["A"] or false, ctrl and k["L"] or false
   if down and not was_down then
     boost = not boost
     print(boost and "BOOST ON, May the E-tanks be with you. GOOD LUCK." or "Boost OFF, welcome back to normal world!")
   end
-  was_down = down
+  if l_down and not was_l then
+    light_off = not light_off
+    if not light_off then
+      -- also after loading a state that was saved in the dark; the game starts every area with all layers on
+      if r8(G.state) == 6 and r8(G.stage) <= 0x0C then
+        for _, a in ipairs { G.bg_front, G.bg_mid, G.bg_far } do shown[a] = shown[a] or 1 end
+      end
+      lights_on()
+    end
+    print(light_off and "NoLight ON, May the psycho-reader be with you. GOOD LUCK." or "NoLight OFF, welcome back to normal world!")
+  end
+  was_down, was_l = down, l_down
   if boost then boost_frame() end
+  if light_off then lights_out() end
   if logo then logo.update(boost) end
   emu.frameadvance()
 end

@@ -53,6 +53,7 @@ x4boost.lua、boost_logo.lua、boost_logo_jp.lua、boost_logo_us.lua
 (3) Tools->Lua Console，開啟x4boost.lua，會自動判斷遊戲版本。
 遊戲進行中可以使用Ctrl+A啟動/取消Boost，狀態會顯示在Lua Console。
 Boost啟動時，標題畫面與讀取畫面會顯示BOOST標誌。
+按Ctrl+L可以啟動/取消關燈模式：地板與牆壁會消失，只留下遠景。預設為關閉，不論Boost是否啟動都可以使用。
 
 --------------------------------------
 
