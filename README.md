@@ -9,6 +9,7 @@
 
 The PCSX-ReRecording and PC versions above only work on the Japanese version.  
 The [BizHawk version](#usage-bizhawk-version-jp--us) works on both Rockman X4 (Japan) and Mega Man X4 (USA), with the same gameplay.  
+The [Steam version](#usage-steam-version-jp--us) is for Mega Man X Legacy Collection.  
 
 --------------------------------------
 
@@ -51,6 +52,19 @@ Tested on [BizHawk](https://tasvideos.org/BizHawk) 2.11.1 with the Nymashock cor
 You can press CTRL-A to switch on/off the mod anytime, and you can see the status in the Lua Console.  
 The BOOST logo appears on the title and loading screens while the mod is on.  
 Press CTRL-L for **lights out**: floors and walls become invisible, the far background stays. It starts off, and works with or without BOOST.  
+
+
+## Usage: Steam Version (JP / US)
+For Rockman X4 / Mega Man X4 in **Mega Man X Legacy Collection** on Steam. Tested with [Cheat Engine](https://www.cheatengine.org/) 7.7.  
+Enemies, bosses and stage effects are changed as in the BizHawk version (one small Frost Walrus detail is missing), without lights out.  
+
+(1) Download `X4Boost_Steam.CT`, start the collection and choose X4.  
+
+(2) Open `X4Boost_Steam.CT` in Cheat Engine, and choose the process `RXC1.exe`.  
+
+(3) Tick **X4 BOOST**, then click back into the game. Untick it to switch the mod off.  
+The BOOST logo appears on the title and loading screens while the mod is on.  
+The game opens its own menu when you leave its window; press Tab to close it.  
 
 
 ## Usage: PS Version

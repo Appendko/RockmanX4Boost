@@ -57,6 +57,20 @@ Boost啟動時，標題畫面與讀取畫面會顯示BOOST標誌。
 
 --------------------------------------
 
+#[Steam版] (日版/美版)
+適用於Steam的Mega Man X Legacy Collection (洛克人X 紀念合集)中的X4，已在Cheat Engine 7.7測試。
+敵人、頭目與關卡效果和BizHawk版相同(只缺海象的一個小細節)，沒有關燈模式。
+
+(1) 下載X4Boost_Steam.CT，開啟遊戲並選擇X4。
+
+(2) 用Cheat Engine開啟X4Boost_Steam.CT，選擇處理程序RXC1.exe。
+
+(3) 勾選X4 BOOST，再點回遊戲視窗即可。取消勾選就會關閉Boost。
+Boost啟動時，標題畫面與讀取畫面會顯示BOOST標誌。
+離開遊戲視窗時遊戲會自動開啟選單，按Tab可以關閉。
+
+--------------------------------------
+
 #[PS版]
 使用PCSX-Rerecording(pcsx-rr)的LuaScript功能進行記憶體控制。
 對許多敵人有明顯強化，同時對部分關卡有一些改造。

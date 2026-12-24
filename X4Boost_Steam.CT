@@ -1,0 +1,1784 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="27">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>1</ID>
+      <Description>"X4 BOOST (enemies, stages, logo)"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+// X4Boost for Steam (Mega Man X Legacy Collection, RXC1.exe). Enemies, bosses, stage effects, BOOST logo (title and Now Loading, ROCKMAN and MEGA MAN version):
+//   Like x4boost.lua: once per frame, before each enemy's update.
+//   first enemy timer (PS1 timer 2) above 15 frames -&gt; 1, animation picture longer than 2 frames -&gt; 1,
+//   Special bosses have their own rule.
+//   Knot Beret and small soldier: wait between attacks (PS1 timer 3) above 18 frames -&gt; 1.
+assert(0097F080,A1 40 B1 B9 01 C3)
+assert(0097F823,8D 98 A0 0D 00 00)
+aobscanmodule(x4updfn,RXC1.exe,8B 06 8B CE FF 50 28 8B F7 85 FF 75 97)
+aobscanmodule(x4globfn,RXC1.exe,8B 8E 48 82 02 00 8B 01 FF 50 34 8B 8E 48 82 02 00 8B 01 FF 50 2C)
+aobscanmodule(x4loadfn,RXC1.exe,8B 56 30 85 D2 74 51 0F BF 01 51)
+aobscanmodule(x4titlefn,RXC1.exe,5F 5E 5D 5B 81 C4 E0 00 00 00 C2 04 00)
+assert(00F5EE68,00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00)
+assert(00F5F068,00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00)
+alloc(x4mem,32768)
+label(x4check)
+label(x4c1)
+label(x4c3)
+label(x4c4)
+label(x4c2)
+label(x4yes)
+label(x4no)
+label(x4glob)
+label(x4g1)
+label(x4g8)
+label(x4gtank)
+label(x4gt1)
+label(x4gt2)
+label(x4g9)
+label(x4g4)
+label(x4g41)
+label(x4g42)
+label(x4g43)
+label(x4g44)
+label(x4g5)
+label(x4gC)
+label(x4gC1)
+label(x4g6)
+label(x4g61)
+label(x4g62)
+label(x4g63)
+label(x4g64)
+label(x4upd)
+label(x4iris)
+label(x4sigma)
+label(x4sig1)
+label(x4sig2)
+label(x4final)
+label(x4fi1)
+label(x4fi3)
+label(x4fi2)
+label(x4sting)
+label(x4st1)
+label(x4st2)
+label(x4st3)
+label(x4st4)
+label(x4st5)
+label(x4st6)
+label(x4st7)
+label(x4st8)
+label(x4st9)
+label(x4stA)
+label(x4stB)
+label(x4stC)
+label(x4walrus)
+label(x4wa1)
+label(x4wa2)
+label(x4wa3)
+label(x4wa4)
+label(x4wa5)
+label(x4snow)
+label(x4sn1)
+label(x4train)
+label(x4tr1)
+label(x4swap)
+label(x4sw1)
+label(x4sw8)
+label(x4sw9)
+label(x4owl)
+label(x4owl0)
+label(x4owl7)
+label(x4owl8)
+label(x4owl9)
+label(x4ocut)
+label(x4ocut2)
+label(x4neg1)
+label(x4oend)
+label(x4u8)
+label(x4u9)
+label(x4u1)
+label(x4u2)
+label(x4u7)
+label(x4u3)
+label(x4u4)
+label(x4u5)
+label(x4u6)
+label(x4udone)
+label(x4load)
+label(x4l1)
+label(x4l2)
+label(x4l9)
+label(x4title)
+label(x4t1)
+label(x4t2)
+label(x4t3)
+label(x4t4)
+label(x4t5)
+label(x4t9)
+label(x4tex)
+label(x4x1)
+label(x4x2)
+label(x4x3)
+label(x4x4)
+label(x4x8)
+label(x4x9)
+label(x4lstate)
+label(x4ltx)
+label(x4lsv)
+label(x4tpos)
+label(x4ldesc)
+label(x4lpics)
+label(x4lpend)
+label(x4ejp)
+label(x4eus)
+label(x4tjp)
+label(x4tus)
+label(x4ptj)
+label(x4ptu)
+label(x4plj)
+label(x4plu)
+label(x4rtex)
+label(x4ntex)
+label(x4lbuf)
+label(x4lback)
+label(x4tback)
+label(x4flags)
+label(x4privs)
+label(x4swaps)
+label(x4count)
+label(x4start)
+label(x4frame)
+label(x4act)
+label(x4ball)
+label(x4rnd)
+label(x4uback)
+label(x4tick)
+label(x4gback)
+registersymbol(x4updfn)
+registersymbol(x4globfn)
+registersymbol(x4count)
+registersymbol(x4loadfn)
+registersymbol(x4titlefn)
+
+x4mem:
+x4check:
+  mov eax,[01B9B140]
+  test eax,eax
+  je x4no
+  add eax,00000DA0
+  cmp ecx,eax
+  jb x4no
+  add eax,00002E80
+  cmp ecx,eax
+  jae x4no
+  movzx eax,byte ptr [ecx+09]
+  movzx eax,byte ptr [eax+x4flags]
+  test eax,edx
+  je x4no
+  test eax,00000020
+  je x4c1
+  cmp edx,00000080
+  je x4c1
+  cmp byte ptr [ecx+0A],00
+  jne x4no
+x4c1:
+  test eax,00000008
+  je x4c2
+  cmp byte ptr [ecx+00000084],00
+  jne x4c3
+  mov dword ptr [x4start],00000000
+  jmp x4no
+x4c3:
+  cmp byte ptr [ecx+00000084],30
+  jne x4c4
+  mov dword ptr [x4start],00000001
+x4c4:
+  cmp dword ptr [x4start],00
+  je x4no
+x4c2:
+  test eax,00000004
+  je x4yes
+  cmp byte ptr [ecx+00000084],00
+  je x4no
+x4yes:
+  test eax,eax
+  ret
+x4no:
+  xor eax,eax
+  ret
+
+x4glob:
+  push eax
+  push ecx
+  push edx
+  mov eax,[01B9B140]
+  test eax,eax
+  je x4g9
+  inc dword ptr [x4tick]
+  cmp dword ptr [x4tick],78
+  jb x4g1
+  mov dword ptr [x4tick],00000000
+x4g1:
+  movzx ecx,byte ptr [eax+000000A4]
+  movzx edx,byte ptr [eax+000000B5]
+  cmp ecx,04
+  je x4g4
+  cmp ecx,05
+  je x4g5
+  cmp ecx,06
+  je x4g6
+  cmp ecx,0D
+  je x4gtank
+  cmp ecx,0C
+  je x4gC
+x4g8:
+  cmp byte ptr [eax+000008B8],00
+  jne x4g9
+x4gtank:
+  movzx ecx,byte ptr [eax+00000103]
+  test ecx,00000010
+  je x4gt1
+  mov byte ptr [eax+00000104],20
+x4gt1:
+  test ecx,00000020
+  je x4gt2
+  mov byte ptr [eax+00000105],20
+x4gt2:
+  test ecx,00000040
+  je x4g9
+  mov byte ptr [eax+00000106],20
+x4g9:
+  pop edx
+  pop ecx
+  pop eax
+  mov ecx,[esi+00028248]
+  jmp x4gback
+x4g4:
+  cmp byte ptr [eax+000000A5],01
+  jne x4g41
+  cmp edx,03
+  je x4g8
+x4g41:
+  push edi
+  push esi
+  mov edi,[eax+0000DF70]
+  lea esi,[eax+000083FC]
+  mov edx,00000020
+  test edi,edi
+  je x4g44
+x4g42:
+  cmp byte ptr [esi+08],00
+  je x4g43
+  cmp byte ptr [esi+09],21
+  jne x4g43
+  mov ecx,[edi+0C]
+  test ecx,ecx
+  je x4g43
+  cmp dword ptr [ecx+48],41B80000
+  jle x4g43
+  mov dword ptr [ecx+48],41B80000
+x4g43:
+  add esi,00000030
+  add edi,00000010
+  dec edx
+  jne x4g42
+x4g44:
+  pop esi
+  pop edi
+  jmp x4g8
+x4g5:
+  test edx,edx
+  jne x4g8
+  mov byte ptr [eax+00008287],09
+  jmp x4g8
+x4gC:
+  cmp byte ptr [eax+000000A5],00
+  jne x4g8
+  cmp edx,02
+  jb x4gC1
+  cmp edx,09
+  jbe x4g8
+x4gC1:
+  mov cl,[eax+000000EE]
+  mov [eax+000008B8],cl
+  jmp x4gtank
+x4g6:
+  cmp byte ptr [eax+000000A5],00
+  jne x4g8
+  cmp byte ptr [eax+000008B8],00
+  je x4gtank
+  xor ecx,ecx
+  cmp dword ptr [x4tick],3C
+  jae x4g61
+  inc ecx
+x4g61:
+  test edx,edx
+  je x4g62
+  cmp edx,04
+  jne x4g63
+x4g62:
+  mov [eax+000081EB],cl
+  mov [eax+0000829F],cl
+  test edx,edx
+  je x4g9
+x4g63:
+  cmp edx,02
+  je x4g64
+  cmp edx,04
+  jne x4g9
+x4g64:
+  xor cl,01
+  mov [eax+0000083F],cl
+  jmp x4g9
+
+x4upd:
+  push edi
+  push eax
+  push ecx
+  push edx
+  push ebx
+  push esi
+  mov edi,[esi+38]
+  mov ecx,[01B9B140]
+  test ecx,ecx
+  je x4udone
+  mov eax,edi
+  sub eax,ecx
+  sub eax,00000DA0
+  cmp eax,00002E80
+  jae x4udone
+  mov ebx,ecx
+  xor edx,edx
+  mov ecx,000000F8
+  div ecx
+  test edx,edx
+  jne x4udone
+  shl eax,04
+  mov ecx,[ebx+0000DF5C]
+  test ecx,ecx
+  je x4udone
+  cmp esi,[eax+ecx+0C]
+  jne x4udone
+  mov ecx,edi
+  mov edx,00000080
+  call x4check
+  je x4oend
+  mov esi,[esp]
+  inc dword ptr [x4frame]
+  movzx eax,byte ptr [edi+09]
+  cmp eax,3C
+  je x4owl
+  cmp eax,42
+  je x4iris
+  cmp eax,44
+  je x4sigma
+  cmp eax,38
+  je x4sting
+  cmp eax,39
+  je x4walrus
+  cmp eax,12
+  je x4snow
+  cmp eax,2D
+  je x4train
+  cmp eax,4A
+  je x4final
+  mov ecx,edi
+  call x4swap
+  jmp x4oend
+
+x4iris:
+  mov byte ptr [esi+48],00
+  cmp dword ptr [esi+50],43400000
+  jle x4oend
+  mov dword ptr [esi+50],43400000
+  jmp x4oend
+
+x4sigma:
+  cmp byte ptr [edi+0A],00
+  je x4sig1
+  mov eax,[x4rnd]
+  imul eax,eax,41C64E6D
+  add eax,00003039
+  mov [x4rnd],eax
+  shr eax,10
+  xor edx,edx
+  mov ecx,00000003
+  div ecx
+  mov byte ptr [esi+53],dl
+  jmp x4oend
+x4sig1:
+  movzx eax,byte ptr [esi+50]
+  test eax,eax
+  jne x4sig2
+  mov dword ptr [x4ball],00000000
+  jmp x4oend
+x4sig2:
+  cmp eax,02
+  jne x4oend
+  inc dword ptr [x4ball]
+  cmp dword ptr [x4ball],32
+  ja x4oend
+  mov byte ptr [esi+50],01
+  jmp x4oend
+
+x4final:
+  cmp byte ptr [edi+00000084],00
+  je x4oend
+  movzx edx,byte ptr [esi+51]
+  cmp byte ptr [esi+6A],00
+  jne x4fi1
+  mov byte ptr [esi+51],02
+  cmp byte ptr [esi+50],00
+  jne x4fi1
+  mov byte ptr [esi+50],02
+x4fi1:
+  cmp dword ptr [edi+000000C4],00
+  jl x4fi3
+  cmp dword ptr [edi+000000C4],41700000
+  jle x4oend
+x4fi3:
+  cmp edx,06
+  jae x4fi2
+  mov dword ptr [edi+000000C4],3F800000
+  jmp x4oend
+x4fi2:
+  movss xmm0,dword ptr [edi+000000C4]
+  mov eax,3F800000
+  movd xmm1,eax
+  subss xmm0,xmm1
+  movss dword ptr [edi+000000C4],xmm0
+  jmp x4oend
+
+x4sting:
+  mov ebx,00000012
+  movsx eax,byte ptr [edi+00000084]
+  cmp eax,0C
+  jle x4st1
+  mov ecx,00000030
+  sub ecx,eax
+  shr ecx,02
+  lea ebx,[ecx+09]
+x4st1:
+  mov edx,ebx
+  neg edx
+  cmp dword ptr [esi+48],00F79E12
+  jne x4st3
+  cmp word ptr [edi+42],FFF7
+  jne x4st2
+  mov word ptr [edi+42],dx
+  jmp x4st3
+x4st2:
+  cmp word ptr [edi+42],0009
+  jne x4st3
+  mov word ptr [edi+42],bx
+x4st3:
+  cmp word ptr [edi+3E],0006
+  jne x4st4
+  mov word ptr [edi+3E],bx
+  jmp x4st5
+x4st4:
+  cmp word ptr [edi+3E],FFFA
+  jne x4st5
+  mov word ptr [edi+3E],dx
+x4st5:
+  cmp byte ptr [edi+49],0BE
+  jne x4st8
+  test dword ptr [x4frame],00000007
+  jne x4st6
+  inc word ptr [edi+42]
+x4st6:
+  cmp word ptr [edi+3E],0005
+  jne x4st7
+  mov word ptr [edi+3E],bx
+  jmp x4st9
+x4st7:
+  cmp word ptr [edi+3E],FFFB
+  jne x4st9
+  mov word ptr [edi+3E],dx
+  jmp x4st9
+x4st8:
+  cmp byte ptr [edi+49],30
+  jne x4st9
+  cmp word ptr [edi+42],FFFE
+  jne x4st9
+  mov word ptr [edi+42],FFEF
+x4st9:
+  cmp dword ptr [esi+48],00F79DF9
+  je x4stA
+  cmp dword ptr [esi+48],00F79E01
+  jne x4stB
+x4stA:
+  mov dword ptr [esi+48],00F79E11
+  mov word ptr [esi+74],0000
+x4stB:
+  movzx eax,word ptr [esi+74]
+  cmp eax,03
+  jne x4stC
+  mov dword ptr [x4ball],00000000
+  jmp x4oend
+x4stC:
+  cmp eax,01
+  jne x4oend
+  inc dword ptr [x4ball]
+  mov word ptr [esi+74],0002
+  cmp dword ptr [x4ball],08
+  jne x4oend
+  mov word ptr [esi+74],0000
+  jmp x4oend
+
+x4walrus:
+  mov ebx,[esi+4C]
+  cmp ebx,00F7EB14
+  jb x4wa4
+  cmp ebx,00F7EB54
+  jae x4wa4
+  mov eax,[x4frame]
+  xor edx,edx
+  mov ecx,00000078
+  div ecx
+  mov eax,00F7EB22
+  cmp edx,1E
+  jb x4wa1
+  mov eax,00F7EB26
+  cmp edx,3C
+  jb x4wa1
+  mov eax,00F7EB32
+x4wa1:
+  mov [esi+4C],eax
+  cmp ebx,00F7EB32
+  je x4wa2
+  cmp ebx,00F7EB39
+  jne x4wa4
+x4wa2:
+  mov dword ptr [edi+000000D4],41800000
+  cmp dword ptr [edi+000000C4],42820000
+  jle x4wa3
+  mov dword ptr [edi+000000C4],42820000
+  jmp x4wa4
+x4wa3:
+  cmp dword ptr [edi+000000C4],42640000
+  jle x4wa4
+  mov dword ptr [edi+000000C4],3F800000
+x4wa4:
+  movzx eax,word ptr [edi+3E]
+  test eax,eax
+  je x4oend
+  cmp eax,0000FF00
+  ja x4wa5
+  mov word ptr [edi+3E],0004
+  jmp x4oend
+x4wa5:
+  mov word ptr [edi+3E],FFFC
+  jmp x4oend
+
+x4snow:
+  db F3 0F 2C 47 1C // cvttss2si eax,dword ptr [edi+1C]
+  mov ecx,eax
+  shr ecx,08
+  cmp ecx,08
+  je x4sn1
+  and eax,000000FF
+  or eax,00000800
+  cvtsi2ss xmm0,eax
+  movss dword ptr [edi+1C],xmm0
+x4sn1:
+  cmp word ptr [edi+3E],F000
+  jbe x4oend
+  mov word ptr [edi+3E],FFFA
+  jmp x4oend
+
+x4train:
+  mov ecx,[01B9B140]
+  add ecx,00004B60
+  mov esi,00000003
+x4tr1:
+  mov eax,000000FE
+  call x4swap
+  add ecx,000000F4
+  dec esi
+  jne x4tr1
+  jmp x4oend
+
+x4swap:
+  push ebx
+  push esi
+  push edi
+  mov ebx,x4swaps
+  xor edi,edi
+x4sw1:
+  movzx edx,byte ptr [ebx]
+  cmp edx,000000FF
+  je x4sw9
+  cmp edx,eax
+  jne x4sw8
+  movzx edx,byte ptr [ebx+01]
+  cmp edx,edi
+  je x4sw8
+  movzx esi,word ptr [ebx+02]
+  cmp word ptr [ecx+edx],si
+  jne x4sw8
+  movzx esi,word ptr [ebx+04]
+  mov word ptr [ecx+edx],si
+  mov edi,edx
+  movzx esi,word ptr [ebx+06]
+  test esi,esi
+  je x4sw8
+  mov word ptr [ecx+42],si
+x4sw8:
+  add ebx,08
+  jmp x4sw1
+x4sw9:
+  pop edi
+  pop esi
+  pop ebx
+  ret
+
+x4owl:
+  movzx ebx,byte ptr [edi+0D]
+  test ebx,ebx
+  je x4owl0
+  mov dword ptr [x4act],ebx
+x4owl0:
+  mov ebx,[x4act]
+  cmp ebx,07
+  je x4owl7
+  mov dword ptr [x4ball],00000000
+  cmp ebx,09
+  je x4owl9
+  cmp ebx,08
+  je x4ocut
+  cmp ebx,0C
+  je x4ocut
+  cmp ebx,03
+  jb x4oend
+  cmp ebx,06
+  jbe x4ocut
+  jmp x4oend
+x4owl7:
+  mov byte ptr [esi+52],01
+  cmp byte ptr [esi+51],03
+  jne x4owl8
+  inc dword ptr [x4ball]
+  mov byte ptr [esi+51],02
+  cmp dword ptr [x4ball],05
+  jb x4owl8
+  mov byte ptr [esi+51],04
+x4owl8:
+  test dword ptr [x4frame],00000007
+  jne x4oend
+  jmp x4ocut
+x4owl9:
+  mov eax,[x4frame]
+  xor edx,edx
+  mov ecx,0000000A
+  div ecx
+  test edx,edx
+  jne x4oend
+  mov al,[esi+54]
+  inc al
+  and al,0F
+  mov [esi+54],al
+  jmp x4oend
+x4ocut:
+  cmp dword ptr [edi+60],40000000
+  jle x4ocut2
+  mov dword ptr [edi+60],3F800000
+  inc dword ptr [x4count+4]
+x4ocut2:
+  cmp dword ptr [edi+000000C4],00
+  jl x4neg1
+  cmp dword ptr [edi+000000C4],41700000
+  jle x4oend
+x4neg1:
+  mov dword ptr [edi+000000C4],3F800000
+  inc dword ptr [x4count]
+x4oend:
+  mov esi,[esp]
+  mov ecx,edi
+  mov edx,00000001
+  call x4check
+  je x4u4
+  cmp byte ptr [edi+09],45
+  jne x4u8
+  cmp word ptr [edi+0D],0507
+  jne x4u8
+  cmp dword ptr [esi+00000084],0F
+  jbe x4u8
+  mov dword ptr [esi+00000084],00000001
+  inc dword ptr [x4count]
+x4u8:
+  test eax,00000040
+  jne x4u2
+  cmp dword ptr [edi+000000C4],00
+  jge x4u9
+  cmp byte ptr [edi+09],44
+  je x4u3
+  cmp byte ptr [edi+09],45
+  je x4u3
+  jmp x4u4
+x4u9:
+  test eax,00000010
+  jne x4u1
+  cmp dword ptr [edi+000000C4],41700000
+  jle x4u4
+  jmp x4u3
+x4u1:
+  cmp dword ptr [edi+000000C4],3F800000
+  jle x4u4
+  jmp x4u3
+x4u2:
+  cmp dword ptr [edi+000000C4],00
+  jl x4u7
+  cmp dword ptr [edi+000000C4],41F00000
+  jle x4u4
+x4u7:
+  mov dword ptr [edi+000000C4],41F00000
+  inc dword ptr [x4count]
+  jmp x4u4
+x4u3:
+  mov dword ptr [edi+000000C4],3F800000
+  inc dword ptr [x4count]
+x4u4:
+  movzx eax,byte ptr [edi+09]
+  mov edx,41900000
+  cmp eax,47
+  jne x4u5
+  mov edx,3F800000
+x4u5:
+  movzx eax,byte ptr [eax+x4privs]
+  test eax,eax
+  je x4u6
+  cmp [eax+esi+04],edx
+  jle x4u6
+  mov dword ptr [eax+esi+04],3F800000
+  inc dword ptr [x4count]
+x4u6:
+  cmp dword ptr [edi+60],40000000
+  jle x4udone
+  mov ecx,edi
+  mov edx,00000002
+  call x4check
+  je x4udone
+  mov dword ptr [edi+60],3F800000
+  inc dword ptr [x4count+4]
+x4udone:
+  pop esi
+  pop ebx
+  pop edx
+  pop ecx
+  pop eax
+  pop edi
+  mov eax,[esi]
+  mov ecx,esi
+  push x4uback
+  jmp dword ptr [eax+28]
+
+x4load:
+  mov edx,[esi+30]
+  test edx,edx
+  je x4l9
+  cmp bl,01
+  jne x4l9
+  cmp dword ptr [ecx+04],02020570
+  jne x4l9
+  pushad
+  mov esi,edx
+  call x4tex
+  test eax,eax
+  popad
+  je x4l9
+  mov eax,[ecx]
+  cmp ecx,01AE0F58
+  jb x4l1
+  mov ecx,x4eus
+  jmp x4l2
+x4l1:
+  mov ecx,x4ejp
+x4l2:
+  mov [ecx],eax
+  mov edx,x4rtex
+x4l9:
+  test edx,edx
+  jmp x4lback
+
+x4title:
+  mov eax,[esp+20]
+  test eax,eax
+  je x4t9
+  cmp dword ptr [esp+30],00
+  jne x4t9
+  cmp dword ptr [eax+10],65676174
+  jne x4t9
+  cmp dword ptr [eax+14],7469745C
+  jne x4t9
+  mov esi,x4tjp
+  cmp byte ptr [eax+1A],5F
+  jne x4t1
+  mov esi,x4tus
+x4t1:
+  mov ecx,[esi+0C]
+  cmp [esp+24],ecx
+  jne x4t9
+  mov ebx,[esp+28]
+  test ebx,ebx
+  je x4t9
+  pushad
+  mov esi,ebx
+  call x4tex
+  test eax,eax
+  popad
+  je x4t9
+  mov edi,[01B9B11C]
+  test edi,edi
+  je x4t9
+  xor ecx,ecx
+x4t2:
+  mov eax,[esi+ecx*4+10]
+  cmp [edi+ecx*4+000101AC],eax
+  je x4t3
+  mov [edi+ecx*4+000101AC],eax
+  or byte ptr [edi+0002802C],01
+x4t3:
+  inc ecx
+  cmp ecx,10
+  jb x4t2
+  xor ebp,ebp
+x4t4:
+  mov eax,ebp
+  xor edx,edx
+  mov ecx,00000006
+  div ecx
+  mov ecx,edx
+  shl ecx,04
+  add ecx,[esp+50]
+  add ecx,[esi]
+  cvtsi2ss xmm0,ecx
+  movss [x4tpos],xmm0
+  mov ecx,eax
+  shl ecx,04
+  add ecx,[esp+58]
+  add ecx,[esi+04]
+  cvtsi2ss xmm0,ecx
+  movss [x4tpos+4],xmm0
+  shl eax,04
+  add eax,edx
+  add eax,[esi+08]
+  mov ecx,0000000C
+  cmp edx,03
+  jb x4t5
+  inc ecx
+x4t5:
+  mov edi,0200F6E0
+  mov ebx,[esp+000000F4]
+  mov edx,[esp+2C]
+  push ecx
+  push 00
+  push 3F800000
+  push 945A31A4
+  push x4tpos
+  push edi
+  push 00
+  push 00
+  push eax
+  push x4rtex
+  push ebx
+  mov ecx,edx
+  mov eax,00999BF0
+  call eax
+  inc ebp
+  cmp ebp,0C
+  jb x4t4
+x4t9:
+  pop edi
+  pop esi
+  pop ebp
+  pop ebx
+  add esp,000000E0
+  jmp x4tback
+
+x4tex:
+  mov eax,[x4lstate]
+  cmp eax,01
+  je x4x8
+  test eax,eax
+  jne x4x9
+  mov ebx,[01B410F4]
+  test ebx,ebx
+  je x4x9
+  mov ebx,[ebx+000000A0]
+  test ebx,ebx
+  je x4x9
+  mov ebp,[esi+000000D4]
+  test ebp,ebp
+  je x4x9
+  cmp dword ptr [ebp+34],00
+  je x4x9
+  mov dword ptr [x4lstate],00000002
+  mov edi,x4rtex
+  mov ecx,00000040
+x4x1:
+  mov eax,[esi+ecx*4-04]
+  mov [edi+ecx*4-04],eax
+  dec ecx
+  jne x4x1
+  mov edi,x4ntex
+  mov ecx,00000020
+x4x2:
+  mov eax,[ebp+ecx*4-04]
+  mov [edi+ecx*4-04],eax
+  dec ecx
+  jne x4x2
+  push x4ltx
+  push 00
+  push x4ldesc
+  push ebx
+  mov eax,[ebx]
+  call dword ptr [eax+00000124]
+  test eax,eax
+  jl x4x9
+  push x4lsv
+  push 00
+  push dword ptr [x4ltx]
+  push ebx
+  mov eax,[ebx]
+  call dword ptr [eax+0000012C]
+  test eax,eax
+  jl x4x9
+  mov ebp,x4lpics
+x4x3:
+  mov esi,[ebp]
+  mov ecx,[ebp+04]
+  mov edi,x4lbuf
+x4x4:
+  mov al,[esi]
+  mov ah,al
+  and al,0F
+  shr ah,04
+  mov [edi],ax
+  inc esi
+  add edi,02
+  dec ecx
+  jne x4x4
+  push 00
+  push dword ptr [ebp+08]
+  push x4lbuf
+  lea eax,[ebp+0C]
+  push eax
+  push 00
+  push dword ptr [x4ltx]
+  push ebx
+  mov eax,[ebx]
+  call dword ptr [eax+00000088]
+  add ebp,24
+  cmp ebp,x4lpend
+  jb x4x3
+  mov edi,x4rtex
+  mov dword ptr [edi+000000D4],x4ntex
+  mov dword ptr [edi+000000D8],3B800000
+  mov dword ptr [edi+000000DC],3B800000
+  mov dword ptr [edi+000000E0],00000100
+  mov dword ptr [edi+000000E4],00000100
+  mov edi,x4ntex
+  mov dword ptr [edi+20],01000100
+  mov eax,[x4ltx]
+  mov [edi+34],eax
+  mov eax,[x4lsv]
+  mov [edi+50],eax
+  mov dword ptr [x4lstate],00000001
+x4x8:
+  mov eax,00000001
+  ret
+x4x9:
+  xor eax,eax
+  ret
+
+x4flags:
+  db 03 03 03 03 03 03 03 03 83 03 03 03 03 03 03 83
+  db 03 03 8A 03 03 03 03 13 03 03 03 03 03 03 03 03
+  db 83 C1 03 03 03 03 03 03 03 03 03 1B 03 83 03 03
+  db 03 03 03 03 03 03 03 03 83 82 03 03 80 07 03 03
+  db 03 07 83 03 A3 03 03 03 03 03 86 03 03 03 03 03
+  db 03 03 03 03 03 03 03 03 03 03 03 03 03 03 03 03
+  db 03 03 03 03 03 03 03 03 03 03 03 03 03 03 03 03
+  db 03 03 03 03 03 03 03 03 03 03 03 03 03 03 03 03
+  db 03 03 03 03 03 03 03 03 03 03 03 03 03 03 03 03
+  db 03 03 03 03 03 03 03 03 03 03 03 03 03 03 03 03
+  db 03 03 03 03 03 03 03 03 03 03 03 03 03 03 03 03
+  db 03 03 03 03 03 03 03 03 03 03 03 03 03 03 03 03
+  db 03 03 03 03 03 03 03 03 03 03 03 03 03 03 03 03
+  db 03 03 03 03 03 03 03 03 03 03 03 03 03 03 03 03
+  db 03 03 03 03 03 03 03 03 03 03 03 03 03 03 03 03
+  db 03 03 03 03 03 03 03 03 03 03 03 03 03 03 03 03
+x4privs:
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 68
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 5C 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 60 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+x4count:
+  dd 0 0
+x4start:
+  dd 0
+x4frame:
+  dd 0
+x4act:
+  dd 0
+x4ball:
+  dd 0
+x4rnd:
+  dd 0
+x4tick:
+  dd 0
+x4swaps:
+  db 08 3E 08 00 10 00 FE FF
+  db 08 3E F7 FF F0 FF FE FF
+  db 08 3E 01 00 08 00 00 00
+  db 08 3E FF FF F7 FF 00 00
+  db 21 42 04 00 07 00 00 00
+  db 21 42 06 00 00 00 00 00
+  db 21 3E 04 00 08 00 00 00
+  db 21 3E 07 00 01 00 00 00
+  db 21 3E FC FF F8 FF 00 00
+  db 21 3E F9 FF FF FF 00 00
+  db 0F 3E 01 00 05 00 00 00
+  db 0F 3E FF FF FB FF 00 00
+  db 20 3E 03 00 09 00 00 00
+  db 20 3E FD FF F7 FF 00 00
+  db FE 3E FC FF FA FF 00 00
+  db FE 3E 06 00 09 00 00 00
+  db FE 3E FE FF FD FF 00 00
+  db FF FF FF FF FF FF FF FF
+
+x4lstate:
+  db 00 00 00 00
+x4ltx:
+  db 00 00 00 00
+x4lsv:
+  db 00 00 00 00
+x4tpos:
+  db 00 00 00 00 00 00 00 00
+x4ldesc:
+  db 00 01 00 00 00 01 00 00 01 00 00 00 01 00 00 00
+  db 41 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00
+  db 08 00 00 00 00 00 00 00 00 00 00 00
+x4lpics:
+  dd x4ptj 600 60 0 0 0 60 20 1
+  dd x4ptu 600 60 80 0 0 E0 20 1
+  dd x4plj A80 70 0 20 0 70 50 1
+  dd x4plu A80 70 80 20 0 F0 50 1
+x4lpend:
+x4ejp:
+  db 00 00 00 00 20 07 03 08
+x4eus:
+  db 00 00 00 00 28 07 03 08
+x4tjp:
+  db D9 FF FF FF 12 00 00 00 00 00 00 00 01 00 00 00
+  db 00 00 DC 96 8C B1 61 FA A0 C8 69 FB CA 8C 60 B4
+  db BE FB B3 FB E1 D8 BB FB B7 FB 02 FB A2 F5 F4 91
+  db 00 00 A2 D4 28 FB B9 FB 14 90 C2 DC CA 8C 69 B8
+  db 64 F6 F4 91 62 E9 4C AC 8F B1 DC 96 86 C4 90 FB
+x4tus:
+  db 46 00 00 00 17 00 00 00 08 00 00 00 1A 00 00 00
+  db 00 00 4D FA 42 A4 C5 F8 49 F9 29 CD BD FB EC F9
+  db 00 CC 83 F8 CB F9 AB F9 28 F9 8A F9 E7 B4 52 DA
+  db 00 00 76 FB B0 FA 42 A4 00 CC 0C FA 6E FA BD FB
+  db F2 FA CE E1 78 FB D1 FA 52 DA 33 FB E7 B4 8F FA
+x4ptj:
+  db 00 00 00 00 00 66 66 66 66 66 66 66 66 66 06 66
+  db 66 66 66 66 66 06 60 66 66 66 66 66 66 00 66 66
+  db 66 66 66 66 66 66 66 66 66 66 66 66 66 66 06 00
+  db 00 00 00 00 00 F6 11 11 11 11 11 11 11 F1 06 66
+  db 1F 11 11 11 F1 06 60 F6 DD DD DD DD 69 00 96 DD
+  db DD DD DD DD 9D D9 DD DD DD DD DD DD DD 9D 06 00
+  db 00 00 00 00 60 2F 77 77 77 77 47 44 44 24 6F 1F
+  db 42 44 44 AA 2A 6F F6 21 11 11 11 11 9C 66 C9 EE
+  db EE EE EE EE CE 7C 77 77 77 B7 BB BB BB CB 69 00
+  db 00 00 00 00 00 71 AA EE 3E 33 DD 55 99 49 F2 42
+  db B4 BB BB 88 A8 F2 2F AA 33 33 33 F3 C1 99 1C 22
+  db 22 82 88 A8 7A 57 15 E1 7E BB 44 44 44 B4 6D 00
+  db 00 00 00 00 00 2F A7 EE 3E 33 DD 55 99 99 24 C4
+  db BB BB BB 88 88 2A A2 88 33 33 33 F3 1F CC F1 22
+  db 22 82 88 A8 7A 5A 15 E1 7E BB 44 44 44 CB 69 00
+  db 00 00 00 00 00 F6 72 EE 3E 33 DD 55 99 99 44 CC
+  db BB BB BB 88 88 A8 8A 88 33 33 33 F3 FF 11 FF 22
+  db 22 82 88 A8 7E 5A 15 E1 7E BB 44 44 BB 9C 06 00
+  db 00 00 00 00 00 60 71 EE 3E 33 DD 55 99 99 C4 CC
+  db BB BB BB 88 88 A8 88 88 33 33 33 F3 FF F1 FF 22
+  db 22 82 88 A8 7E 5A 15 E1 7E BB 44 B4 DC 69 00 00
+  db 00 00 00 00 00 F6 72 EE 3E 73 47 54 99 99 C4 CC
+  db BB 44 44 88 88 AA 88 88 13 11 31 F3 1F F1 FF 22
+  db EE EE EE EE AE 77 77 E1 7E BB BB CB 69 06 00 00
+  db 00 00 00 00 00 16 A7 EE 3E 27 41 55 99 49 CC CC
+  db 4B 12 B4 88 88 8A 88 88 C1 1D 33 F3 1F FF FF E2
+  db DC DD DD DD 7C DC 17 E1 7E C7 DD 9D 06 00 00 00
+  db 00 00 00 00 60 2F A7 EE 3E 17 42 55 99 49 CC CC
+  db 4B 21 B4 88 88 8A 88 88 D1 1C 33 F3 1F FF FF E2
+  db 6D 66 66 66 D9 C9 17 E1 7E D7 66 66 00 00 00 00
+  db 00 00 00 00 60 71 AA EE 7E 12 D7 55 99 94 CC CC
+  db 24 41 BB 88 A8 88 88 A8 DC 31 33 F3 F1 FF FF CE
+  db 69 66 06 00 66 7D 15 E1 7E 9C 06 00 00 00 00 00
+  db 00 00 00 00 60 71 AA EE 7E 11 D7 55 99 94 CC CC
+  db 14 41 BB 88 A8 88 88 A8 DD 31 33 F3 F1 FF FF DE
+  db DD DD 69 00 60 7D 15 E1 7E 6D 00 00 00 00 00 00
+  db 00 00 00 00 F0 72 AA EE 7E 77 D7 55 49 94 CC CC
+  db 14 42 BB 88 A8 88 88 A8 CD 31 33 F3 F1 FF FF EE
+  db EE EE 9C 06 96 7C 15 E1 7E 6D 00 00 00 00 00 00
+  db 00 00 00 00 16 A7 AA EE 3E 33 DD 55 44 99 CC 4C
+  db 12 B4 BB 88 8A 88 88 2A 1D 33 33 13 FF FF FF 22
+  db 22 82 CE 69 D6 57 15 E1 C7 69 00 00 00 00 00 00
+  db 00 00 00 60 2F A7 AA EE 3E 33 DD 45 42 99 CC 4C
+  db 21 B4 BB 88 8A 88 88 1A 1C 33 33 13 FF FF FF 22
+  db 22 82 E8 6D C9 57 15 E1 D7 06 00 00 00 00 00 00
+  db 00 00 00 60 71 A4 AA EE 3E 33 DD 55 94 99 CC 24
+  db 41 BB BB A8 88 88 A8 12 31 33 33 11 FF FF FF 22
+  db 22 82 E8 6D 7D 5A 15 71 9C 06 00 00 00 00 00 00
+  db 00 00 00 60 71 A4 AA EE 3E 33 DD 55 94 99 CC 14
+  db 41 BB BB A8 88 88 A8 11 31 33 33 11 FF FF FF 22
+  db 22 82 E8 6D 7D 5A 15 71 6D 00 00 00 00 00 00 00
+  db 00 00 00 F6 72 A4 AA 7E 77 37 DD 55 94 99 CC 14
+  db 42 BB BB A8 88 88 A8 21 31 33 33 C1 11 11 11 EE
+  db 22 82 E8 9D 7C 5A 15 71 6D 00 00 00 00 00 00 00
+  db 00 00 00 16 47 A4 AA 27 71 33 DD 45 99 99 4C 12
+  db B4 BB BB 8A 88 88 2A A1 33 33 13 9C DD DD DD 2E
+  db 22 82 CE D9 AE 5A 15 C7 69 00 00 00 00 00 00 00
+  db 00 00 60 2F 47 A4 AA 17 72 33 DD 45 99 99 4C 21
+  db B4 BB BB 8A 88 88 1A A2 33 33 13 6D 66 66 C9 2E
+  db 22 82 DE C9 AE 5A 15 D7 06 00 00 00 00 00 00 00
+  db 00 00 60 71 47 A4 7A 12 37 33 DD 54 99 99 24 41
+  db BB BB 4B 88 88 A8 12 8A 33 33 C1 DD DD DD 1D 22
+  db 22 E2 9C ED AA 5A 75 9C 06 00 00 00 00 00 00 00
+  db 00 00 60 71 47 A4 7A 77 37 33 DD 54 99 99 44 44
+  db BB BB 4B 88 88 A8 AA 8A 33 33 11 11 11 11 11 22
+  db 22 E2 6D ED AA 5A 75 6D 00 00 00 00 00 00 00 00
+  db 00 60 F6 72 47 A4 AA EE 3E 33 4D 54 99 99 CC CC
+  db BB BB 44 88 88 88 88 88 33 13 33 F3 FF FF FF 22
+  db 22 E2 9D EC AA 5A 75 6D 00 00 00 00 00 00 00 00
+  db 00 F6 21 77 47 A4 AA EE 3E 33 4D 54 99 99 CC CC
+  db BB BB 44 88 88 88 88 88 33 13 33 F3 FF FF FF 22
+  db 22 CE D9 AE AA 5A C7 69 00 00 00 00 00 00 00 00
+  db 60 2F 77 77 47 A4 AA EE 3E 33 27 54 99 99 CC CC
+  db BB 44 42 88 88 88 88 88 13 31 33 F3 FF FF FF 22
+  db E2 9C C9 AE AA 5A D7 06 00 00 00 00 00 00 00 00
+  db 60 71 77 77 47 A4 AA EE 3E 77 F2 42 99 99 CC CC
+  db 4B 12 2F 8A 88 88 88 88 C1 31 33 F3 FF FF FF E2
+  db CE 69 ED A8 AA 7A 9C 06 00 00 00 00 00 00 00 00
+  db 60 2F 77 77 77 77 77 77 77 12 6F 2F 44 44 44 44
+  db 24 6F F6 A2 AA AA AA AA 9C 1C 11 11 11 11 11 CE
+  db 9D 66 C9 EE 7E C7 69 00 00 00 00 00 00 00 00 00
+  db 00 F6 11 11 11 11 11 11 11 6F 06 F6 11 11 11 11
+  db F1 06 60 1F 11 11 11 11 69 D9 DD DD DD DD DD 9D
+  db 66 00 96 DD DD 9D 06 00 00 00 00 00 00 00 00 00
+  db 00 60 66 66 66 66 66 66 66 06 00 60 66 66 66 66
+  db 66 00 00 66 66 66 66 66 06 66 66 66 66 66 66 66
+  db 00 00 60 66 66 66 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+x4ptu:
+  db 00 00 00 00 00 22 22 22 22 22 22 22 22 22 02 22
+  db 22 22 22 22 22 02 20 22 33 33 33 33 33 00 33 33
+  db 33 33 33 33 33 33 33 33 33 33 33 33 33 33 03 00
+  db 00 00 00 00 00 FE 66 66 66 66 66 66 66 F6 0E EE
+  db 6F 66 66 66 F6 0E 50 FE 77 77 77 77 EC 00 CE 77
+  db 77 77 77 77 C7 7C 77 77 77 77 77 77 77 C7 0E 00
+  db 00 00 00 00 E0 5F 88 88 88 88 88 88 88 58 EF 6F
+  db 88 88 88 88 88 EF FE 86 44 44 44 44 C9 EE 9C 44
+  db 44 44 44 44 94 49 44 44 44 44 44 44 44 94 3C 00
+  db 00 00 00 00 00 86 99 99 99 99 99 99 99 89 F5 88
+  db 38 33 CC CC 84 F8 8F 88 55 55 65 66 94 CC 49 B2
+  db 8B 88 88 DD 4D 14 11 11 A1 AA AA 7A 77 47 37 00
+  db 00 00 00 00 00 5F 98 99 99 99 99 99 99 99 88 38
+  db 33 33 CC CC 44 88 88 AB 55 55 65 66 4F 99 24 B2
+  db 8B 88 88 DD 4D 1D 11 11 A1 AA AA 7A 77 94 3C 00
+  db 00 00 00 00 00 FE 85 99 99 99 99 99 99 99 88 33
+  db 33 33 CC CC 44 8D B8 AA 55 55 66 66 FF 44 22 BB
+  db 8B 88 88 DD 44 1D 11 11 A1 AA AA 77 44 C9 0E 00
+  db 00 00 00 00 00 E0 86 99 99 99 99 99 99 99 38 33
+  db 33 C3 CC 4C 44 8D BB 7A 55 55 66 F6 FF 24 22 BB
+  db 88 88 D8 DD 44 11 11 11 AA AA AA 47 79 EC 00 00
+  db 00 00 00 00 00 F2 85 99 99 89 88 98 99 99 38 33
+  db 33 88 88 4C 44 88 BB 7A 45 44 64 F6 4F 24 22 BB
+  db 44 44 44 44 D4 44 44 11 AA 4A 44 94 EC 03 00 00
+  db 00 00 00 00 00 6E 98 99 99 58 86 99 99 89 33 33
+  db 83 68 C8 4C D4 D8 AB 7A 44 47 66 F6 4F 22 B2 4B
+  db 79 77 77 77 49 79 14 11 AA 94 77 C7 0E 00 00 00
+  db 00 00 00 00 20 5F 98 99 99 68 85 99 99 89 33 33
+  db 83 86 C8 44 D4 B8 AB 77 74 44 66 FF 4F 22 B2 4B
+  db E7 33 33 E3 7C 9C 14 A1 AA 74 3E 33 00 00 00 00
+  db 00 00 00 00 20 86 99 99 89 65 98 99 99 98 33 33
+  db 88 86 CC 44 84 BD AB 87 74 64 66 FF 24 22 B2 94
+  db 3C 33 03 00 33 47 11 A1 4A C9 03 00 00 00 00 00
+  db 00 00 00 00 E0 86 99 99 89 66 98 99 99 38 33 33
+  db 68 86 CC 44 8D BD 7A 87 77 64 66 FF 24 22 BB 74
+  db 77 77 EC 00 E0 47 11 A1 4A E7 00 00 00 00 00 00
+  db 00 00 00 00 F0 85 99 99 89 88 98 99 89 38 33 33
+  db 68 88 4C 44 8D BB 7A 87 47 64 F6 FF 24 22 BB 44
+  db 44 44 C9 0E C3 49 11 AA 4A 37 00 00 00 00 00 00
+  db 00 00 00 00 6E 98 99 99 99 99 99 99 88 39 33 83
+  db 68 C8 4C 44 D8 BB 7A 88 47 66 F6 4F 22 22 BB 88
+  db 88 D8 94 3C 7E 14 11 AA 94 3C 00 00 00 00 00 00
+  db 00 00 00 20 5F 98 99 99 99 99 99 89 85 33 33 83
+  db 86 C8 4C D4 B8 AB 77 68 44 66 F6 4F 22 B2 BB 88
+  db 88 DD 4D 37 9C 14 11 AA 74 0E 00 00 00 00 00 00
+  db 00 00 00 20 86 99 99 99 99 99 99 99 98 33 33 88
+  db 86 CC 44 84 BD AB 87 68 64 66 FF 44 22 B2 8B 88
+  db 88 DD 4D 37 47 11 A1 4A C9 03 00 00 00 00 00 00
+  db 00 00 00 E0 86 99 99 99 99 99 99 99 98 33 33 68
+  db 86 CC 44 84 BD AB 87 66 64 66 FF 44 22 BB 8B 88
+  db 88 DD 4D E7 47 11 A1 4A E7 00 00 00 00 00 00 00
+  db 00 00 00 F2 85 99 99 89 88 98 99 99 38 33 33 68
+  db 88 CC 44 8D BB 7A 87 86 64 66 FF 44 44 44 44 44
+  db D8 DD 4D C7 49 11 AA 4A 37 00 00 00 00 00 00 00
+  db 00 00 00 6E 98 99 99 58 86 99 99 89 39 33 83 68
+  db C8 4C 44 D8 BB 7A 88 86 66 F6 4F C4 77 77 77 84
+  db D8 DD 94 7C 14 11 AA 94 3C 00 00 00 00 00 00 00
+  db 00 00 20 5F 98 99 99 68 85 99 99 89 39 33 83 86
+  db C8 4C 44 D8 AB 7A 68 88 66 F6 4F E7 33 33 9C 84
+  db D8 DD 74 9C 14 11 AA 74 0E 00 00 00 00 00 00 00
+  db 00 00 20 86 99 99 89 65 98 99 99 98 33 33 88 86
+  db CC 4C 84 BD AB 87 68 18 66 F6 44 77 77 77 47 88
+  db DD 4D C9 47 11 A1 4A C9 03 00 00 00 00 00 00 00
+  db 00 00 E0 86 99 99 89 88 98 99 99 98 33 33 88 88
+  db CC 44 84 BD AB 87 88 18 66 FF 44 44 44 44 44 88
+  db DD 4D E7 47 11 A1 4A E7 00 00 00 00 00 00 00 00
+  db 00 20 FE 85 99 99 99 99 99 99 89 98 33 33 33 CC
+  db CC 44 88 BD AA 77 17 11 66 4F 2F 22 BB 8B 88 88
+  db DD 4D C7 49 11 A1 4A 37 00 00 00 00 00 00 00 00
+  db 00 FE 56 98 99 99 99 99 99 99 89 38 33 33 C3 CC
+  db 4C 44 88 BB 7A 77 17 11 66 4F 22 22 BB 88 88 D8
+  db DD 94 7C 14 11 AA 94 3C 00 00 00 00 00 00 00 00
+  db 20 5F 88 99 99 99 99 99 99 99 58 38 33 33 C3 CC
+  db 4C 88 88 BB 7A 77 11 11 46 F4 22 22 BB 88 88 D8
+  db 4D C9 9C 14 11 AA 74 0E 00 00 00 00 00 00 00 00
+  db 20 86 99 99 99 99 99 99 99 88 F5 85 33 33 C3 CC
+  db 8C 68 8F A8 7A 77 11 11 44 F4 22 B2 BB 88 88 48
+  db 94 EC 47 11 11 4A C9 03 00 00 00 00 00 00 00 00
+  db 20 5F 88 88 88 88 88 88 88 65 EF 5F 88 88 88 88
+  db 88 EF FE 88 88 88 88 88 C4 44 44 44 44 44 44 94
+  db C7 3E 9C 44 44 94 EC 00 00 00 00 00 00 00 00 00
+  db 00 FE 66 66 66 66 66 66 66 EF 02 FE 66 66 66 66
+  db F6 0E E0 6F 66 66 66 66 EC 7C 77 77 77 77 77 C7
+  db 3E 00 CE 77 77 C7 0E 00 00 00 00 00 00 00 00 00
+  db 00 20 22 22 22 22 22 22 22 02 00 20 22 22 22 22
+  db 22 00 00 22 22 22 22 22 03 33 33 33 33 33 33 33
+  db 00 00 30 33 33 33 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+x4plj:
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 40 44
+  db 44 44 44 00 00 00 44 44 04 00 44 44 00 44 04 40
+  db 04 40 44 00 40 44 00 40 44 04 40 44 04 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 40 22 22 12 21 43 00 40 22 22
+  db 43 40 22 22 44 23 02 24 42 24 42 04 24 22 04 24
+  db 22 44 14 22 44 14 11 01 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 14
+  db AA AA 9A 29 04 94 99 88 31 13 88 88 47 77 42 77
+  db 47 77 22 44 91 19 44 12 29 42 21 22 32 21 22 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 40 A1 26 A2 19 43 99 99 89
+  db 31 81 88 77 17 77 74 87 64 98 39 54 AA 3A 16 BA
+  db CB 42 D1 2D 23 EE 4E 01 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 44 44 44 44 44 44
+  db A2 43 2A 19 33 99 33 88 31 88 11 77 75 27 71 27
+  db 84 88 39 91 AA 36 92 BA 4B 22 D2 DD E1 EE 04 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 40 14 11 11 11 33 A2 4B 2B 99 A4 29 34 89
+  db 93 88 24 77 75 27 77 42 86 98 19 A9 AA 63 A1 BB
+  db 3B 12 D6 DD E1 EE 04 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 44 F1 FF FF 3E
+  db 6A 44 2B 99 93 39 24 28 83 28 14 17 71 77 27 44
+  db 81 88 59 9A 6A 23 A9 BB 3B 22 DD DD ED 4E 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 40 14 FF FF 2E 3A 44 A2 49 9A 42 93 38
+  db 89 48 92 27 78 77 41 64 77 98 98 A9 3A 16 AA BB
+  db 2C 61 DD DD EE 4E 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 44 F1 EF 23
+  db BA 24 A2 4A 9A 43 82 32 88 42 43 16 77 17 F4 14
+  db 87 88 99 9A 36 91 4A BB 24 B2 DD ED ED 04 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 40 24 EF A2 22 22 AA A4 2A 34 89 93
+  db 88 F4 6F 82 77 47 4F 76 77 98 98 A9 63 A5 2C BB
+  db 13 B6 DD DD EE 04 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 44 43 A2
+  db AA AA 4B A4 3A 24 28 83 28 F4 6F 71 77 47 4F 71
+  db 87 89 99 6A 13 AA 24 CB 23 BB DB ED 4E 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 40 34 AA A3 2A E4 AA 4A 93 38 89
+  db 48 92 19 78 71 67 64 77 81 98 92 39 91 4A 53 4B
+  db 62 CB D2 DE 4E 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 24 3A
+  db A4 2A 4E AA 43 92 32 88 42 81 18 77 76 67 74 87
+  db 82 39 99 36 A5 BA AA 3B B2 CB D2 ED 04 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 A3 4A A4 2A AE AA 34 95 23 88
+  db 22 88 82 17 71 67 76 17 82 33 99 13 AA AA BA 2C
+  db B6 BC D2 EE 04 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 30 A2 4B
+  db A4 5A AE AA 24 99 93 88 89 88 81 67 71 67 77 27
+  db 81 23 69 93 6A 44 BA 63 BB 6C D1 4E 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 24 AA 03 A4 5A A4 AA 9A 39 93 88
+  db 88 59 88 61 71 67 77 41 32 93 49 A1 46 20 BB 64
+  db 46 00 44 44 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 40 A3 AA 03
+  db A4 5A C4 AA AA 3A 53 89 99 2B 11 46 66 46 46 44
+  db 04 44 04 44 04 44 44 40 04 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 34 33 33 04 44 44 44 CC 3C 23 3F 26
+  db 22 FF 66 44 44 44 44 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 40 14 24 22 F2 FF FF FF FF 11 61 46 04 00 00
+  db 00 00 00 00 00 00 00 00 20 22 22 22 20 22 22 02
+  db 22 22 22 20 22 22 22 22 22 22 22 02 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 44 F1 FF FF FF FF
+  db 1F 11 66 44 00 00 00 00 00 00 00 00 00 00 00 00
+  db 20 BC BC 5B 52 89 78 21 71 77 58 52 AA BB 4B DB
+  db DD EE EE 02 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 40 14 FF FF FF 11 61 46 04 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 20 CB BB AA 94 88 77 47
+  db 77 77 87 A4 AA BA 4B DD DD ED EE 02 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 44 F1 1F 11 66
+  db 44 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 62 BC 44 AB 94 49 74 47 77 44 88 94 AA 44 44 D4
+  db DD 26 22 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 40 14 61 46 04 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 C2 4B B4 4A 99 44 77 74
+  db 47 84 48 A9 4A 44 44 DD 6D 02 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 44 44 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db B2 4C A4 4A 89 44 77 74 47 74 48 AA 4A 44 44 DD
+  db 2D 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 20 C6 CB BB 44 99 44 77 74
+  db 47 84 48 A9 BA BB 44 DD 2D 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 20
+  db BC BC 4B 94 49 74 47 77 44 88 44 AA BB BB D4 DD
+  db 26 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 20 CB 44 AA 94 48 74 47 77
+  db 44 87 44 44 B4 BB D4 DD 02 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 62
+  db BC 44 AB 94 49 74 47 77 44 88 44 44 B4 BB D4 DD
+  db 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 C2 4B B4 4A 99 44 77 74 47
+  db 84 48 44 44 BB 4B DD 6D 02 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 B2
+  db BC AB 4A 89 78 77 74 77 77 48 AA AA BB 4B DD 2D
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 C2 CB BB 25 95 88 17 12 77
+  db 87 44 A9 BA BB 44 DD 2D 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 22
+  db 22 22 02 22 22 22 20 22 22 22 22 22 22 22 22 22
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+x4plu:
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 E0 AA
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 99 E9 AE 9E 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 90 AE AA AA EA 99
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 AE AA AA AA AA AA AA AA
+  db AA AA AA EA 99 99 99 9D 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db E0 9A 99 99 99 99 99 99 99 99 99 99 9C 99 99 99
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 AE A9 77 77 77 55 99
+  db 99 A9 75 87 88 88 58 88 88 A7 A9 87 58 87 88 78
+  db 88 B7 88 88 88 B8 87 88 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 E0 9A 5A 11 11 B1 99 99 5A 11 37 22 32 74 33
+  db 33 54 F9 57 95 4D F4 DB 44 2F 44 1F F3 B4 44 44
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 AE A9 25 21 B2 99
+  db A9 1B 31 27 22 33 47 53 35 F3 49 55 A5 5F F5 FB
+  db 66 FD 77 16 84 14 88 16 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 E0 9A BA 12 B1 99 BA 11 72 24 B7 FB 35 CF
+  db 3C D3 4F 55 D4 54 F5 5D 66 62 77 36 86 35 68 91
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 AE 99 DB 11 B1 A9
+  db 1B 21 73 32 CD 5C 34 CD 55 93 4F 5F D4 65 D5 64
+  db 56 7F 75 36 86 37 18 09 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 E0 9A B9 1D 11 B2 BA 11 22 47 52 CC 5C 33 CC
+  db CC AC F4 4D FF 45 C5 F5 46 75 74 46 88 58 98 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 AE 99 DB 22 22 BD 1B
+  db 72 32 27 74 77 4F D3 8B 88 FC D4 4D FD F5 56 45
+  db F6 47 72 46 58 68 98 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db E0 9A B9 1D B1 22 BA 21 D7 72 24 22 32 35 C3 BD
+  db 44 4C CF 4D 4D F5 66 5F 36 36 7C 45 38 88 98 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 AE 99 DB 11 BB D2 1B 72
+  db 2D 73 32 B7 FB 35 CD FC D4 4F 66 45 5F F5 56 6F
+  db 54 77 77 64 18 86 96 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 A0
+  db 9A B9 1D B1 BA B2 21 A7 21 47 42 CC 4C 33 CC 4D
+  db 93 44 44 44 5F D6 F6 65 7F F7 77 83 18 85 06 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 EA 99 DB 11 EB DB 11 72 1E
+  db 32 27 F2 CC 5C 53 88 45 FD D5 FC F4 64 D5 D6 66
+  db 7D D6 55 31 13 31 03 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 A9 9E
+  db B9 1D B1 AE 1A 21 AB 2B 72 24 74 BB 4C 33 33 F3
+  db 5C F4 4A F4 DD CC DD DD FF BF 88 88 77 88 0B 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 90 EA 99 DB 11 EB BA 1D B2 7E 22
+  db 73 22 22 22 C4 34 33 53 5F 84 F7 FF 88 88 88 88
+  db 88 88 B8 0A 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 A9 9E B9
+  db 1D B1 CE 7B 77 EB 7E 77 77 77 77 78 B7 7B 87 88
+  db 88 B8 8A 88 AB 09 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 90 EA 99 7B 77 EB 99 CC DC 99 CC DD
+  db 9C 99 99 C9 CC CC DD 9D 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 A9 9E 99 99
+  db 99 E9 AA AA AA AA AA AA AA AA AA EA 99 99 99 DD
+  db 00 00 66 66 66 06 66 66 66 60 66 66 06 66 66 66
+  db 66 66 66 66 66 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 90 AA AA AA AA AA AA EA 00 00 00 00 00
+  db 00 00 00 AE AA AA AA EA 00 00 16 11 11 64 24 33
+  db 53 56 44 55 66 66 66 77 7D 88 88 88 68 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 E9 9A
+  db 00 00 16 11 11 D1 32 33 43 4D 44 55 D5 66 66 77
+  db 8D 87 88 88 68 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 AE 9E 00 60 14 C1 1C D2 23 CC
+  db 33 4D C4 5C D5 66 C6 CC DD 88 78 66 06 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 E0 EA B9
+  db 00 60 11 CC 21 3D C2 3C D3 44 CC 55 6D 66 CC DC
+  db 8D 88 67 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 AE AE 88 00 60 11 CC 11 2D C3 3C
+  db D4 44 CC 55 6D 66 CC DC 7D 88 06 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 E0 AA AA AA
+  db 00 46 11 11 C1 3D C2 3C D3 44 CC 55 6D 66 76 D7
+  db 8D 88 06 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 16 11 11 DC 23 CC 33
+  db 4D C4 5C D5 6C 66 77 D7 88 78 06 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 16 C1 1C D1 32 CC 43 4D C4 5C D5 CC CC 77 D7
+  db 87 68 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 60 14 C1 1C D2 23 CC 33
+  db 4D C4 5C D5 CC CC 77 D7 88 68 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 60 11 CC 21 3D C2 3C D3 44 CC 55 CD CC 7C 77 8D
+  db 88 67 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 60 11 11 11 2D 33 33 D4
+  db 44 54 55 6D 66 76 77 7D 88 06 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 60 11 11 41 46 32 33 65 45 54 C5 6D 66 76 D7 8D
+  db 88 06 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 60 66 66 66 60 66 66 06
+  db 66 66 66 66 66 66 66 66 66 06 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+x4rtex:
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+x4ntex:
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+x4lbuf:
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+
+x4updfn:
+  jmp x4upd
+  nop
+  nop
+x4uback:
+
+x4globfn:
+  jmp x4glob
+  nop
+x4gback:
+
+x4loadfn:
+  jmp x4load
+x4lback:
+
+x4titlefn:
+  jmp x4title
+  nop
+  nop
+  nop
+  nop
+  nop
+x4tback:
+
+00F5EE68:
+  db 00 00 B5 CE 31 C6 6B AD 08 A1 6E E6 CC C5 B5 FF 6E FF E6 FE 20 FE 40 F5 C0 D8 71 E4 53 A0 9F 80
+00F5F068:
+  db 00 00 83 F8 C4 FC 48 FD CD FD 31 FE B5 FA F7 FA 9C F7 C7 A8 4A B9 52 D2 41 BC A5 C8 08 AD 28 D9
+
+[DISABLE]
+x4titlefn:
+  db 5F 5E 5D 5B 81 C4 E0 00 00 00
+x4loadfn:
+  db 8B 56 30 85 D2
+00F5EE68:
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00F5F068:
+  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+x4updfn:
+  db 8B 06 8B CE FF 50 28
+x4globfn:
+  db 8B 8E 48 82 02 00
+unregistersymbol(x4updfn)
+unregistersymbol(x4globfn)
+unregistersymbol(x4count)
+unregistersymbol(x4loadfn)
+unregistersymbol(x4titlefn)
+// The memory is kept on purpose: the game may still be drawing with it in this frame.
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>2</ID>
+      <Description>"enemy timers shortened"</Description>
+      <VariableType>4 Bytes</VariableType>
+      <Address>x4count</Address>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>3</ID>
+      <Description>"animation pictures shortened"</Description>
+      <VariableType>4 Bytes</VariableType>
+      <Address>x4count+4</Address>
+    </CheatEntry>
+  </CheatEntries>
+</CheatTable>
