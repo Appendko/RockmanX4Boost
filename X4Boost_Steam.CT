@@ -1769,6 +1769,136 @@ unregistersymbol(x4titlefn)
 </AssemblerScript>
     </CheatEntry>
     <CheatEntry>
+      <ID>4</ID>
+      <Description>"Lights out (Ctrl+L)"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+// Lights out: floors and walls are hidden, the far background stays. Works with or without BOOST.
+// Snow Base area 2 is all black: its far background shows the floor.
+assert(0075AFDA,8B 8E 88 82 02 00 E8 AB 79 44 00)
+alloc(x4lmem,4096)
+label(x4lcode)
+label(x4lh1)
+label(x4lh2)
+label(x4lh3)
+label(x4lback)
+label(x4ls1)
+label(x4ls2)
+label(x4ls3)
+label(x4ldone)
+label(x4lon)
+label(x4lshown)
+registersymbol(x4lon)
+registersymbol(x4lshown)
+
+x4lmem:
+x4lcode:
+  push eax
+  push ecx
+  mov eax,[01B9B140]
+  test eax,eax
+  je x4ldone
+  cmp byte ptr [x4lon],00
+  je x4lback
+  cmp byte ptr [eax+60],06
+  jne x4lback
+  cmp byte ptr [eax+000000A4],0C
+  ja x4lback
+  mov cl,[eax+000081EB]
+  test cl,cl
+  je x4lh1
+  mov [x4lshown+0],cl
+  mov byte ptr [eax+000081EB],00
+x4lh1:
+  mov cl,[eax+0000829F]
+  test cl,cl
+  je x4lh2
+  mov [x4lshown+1],cl
+  mov byte ptr [eax+0000829F],00
+x4lh2:
+  cmp byte ptr [eax+000000A4],02
+  jne x4ldone
+  cmp byte ptr [eax+000000A5],01
+  jne x4ldone
+  mov cl,[eax+00008353]
+  test cl,cl
+  je x4lh3
+  mov [x4lshown+2],cl
+  mov byte ptr [eax+00008353],00
+x4lh3:
+  jmp x4ldone
+x4lback:
+  mov cl,[x4lshown+0]
+  test cl,cl
+  je x4ls1
+  mov byte ptr [x4lshown+0],00
+  cmp byte ptr [eax+000081EB],00
+  jne x4ls1
+  mov [eax+000081EB],cl
+x4ls1:
+  mov cl,[x4lshown+1]
+  test cl,cl
+  je x4ls2
+  mov byte ptr [x4lshown+1],00
+  cmp byte ptr [eax+0000829F],00
+  jne x4ls2
+  mov [eax+0000829F],cl
+x4ls2:
+  mov cl,[x4lshown+2]
+  test cl,cl
+  je x4ls3
+  mov byte ptr [x4lshown+2],00
+  cmp byte ptr [eax+00008353],00
+  jne x4ls3
+  mov [eax+00008353],cl
+x4ls3:
+x4ldone:
+  pop ecx
+  pop eax
+  mov ecx,[esi+00028288]
+  jmp 0075AFE0
+
+x4lon:
+  db 01
+x4lshown:
+  db 00 00 00
+
+0075AFDA:
+  jmp x4lcode
+  nop
+
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+-- show again what was hidden (the game may stand still in its own menu now)
+local on, s, m = getAddressSafe("x4lon"), getAddressSafe("x4lshown"), readInteger(0x01B9B140)
+if on and s and m and m ~= 0 then
+  writeBytes(on, 0)
+  sleep(40)
+  for i, o in ipairs { 0x81EB, 0x829F, 0x8353 } do
+    local v = readBytes(s + i - 1)
+    if v and v ~= 0 and readBytes(m + o) == 0 then writeBytes(m + o, v) end
+  end
+end
+{$asm}
+0075AFDA:
+  db 8B 8E 88 82 02 00
+unregistersymbol(x4lon)
+unregistersymbol(x4lshown)
+// The memory is kept on purpose: the game may be inside it in this moment.
+</AssemblerScript>
+      <Hotkeys>
+        <Hotkey>
+          <Action>Toggle Activation</Action>
+          <Keys>
+            <Key>17</Key>
+            <Key>76</Key>
+          </Keys>
+          <ID>0</ID>
+        </Hotkey>
+      </Hotkeys>
+    </CheatEntry>
+    <CheatEntry>
       <ID>2</ID>
       <Description>"enemy timers shortened"</Description>
       <VariableType>4 Bytes</VariableType>

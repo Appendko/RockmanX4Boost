@@ -56,7 +56,7 @@ Press CTRL-L for **lights out**: floors and walls become invisible, the far back
 
 ## Usage: Steam Version (JP / US)
 For Rockman X4 / Mega Man X4 in **Mega Man X Legacy Collection** on Steam. Tested with [Cheat Engine](https://www.cheatengine.org/) 7.7.  
-Enemies, bosses and stage effects are changed as in the BizHawk version (one small Frost Walrus detail is missing), without lights out.  
+Enemies, bosses and stage effects are changed as in the BizHawk version (one small Frost Walrus detail is missing).  
 
 (1) Download `X4Boost_Steam.CT`, start the collection and choose X4.  
 
@@ -65,6 +65,7 @@ Enemies, bosses and stage effects are changed as in the BizHawk version (one sma
 (3) Tick **X4 BOOST**, then click back into the game. Untick it to switch the mod off.  
 The BOOST logo appears on the title and loading screens while the mod is on.  
 The game opens its own menu when you leave its window; press Tab to close it.  
+Press CTRL-L in the game (or tick **Lights out**) for **lights out**: floors and walls become invisible, the far background stays. It starts off, and works with or without BOOST.  
 
 
 ## Usage: PS Version
