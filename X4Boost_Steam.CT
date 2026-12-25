@@ -21,6 +21,7 @@ assert(00F5EE68,00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00)
 assert(00F5F068,00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00)
 alloc(x4mem,32768)
 label(x4check)
+label(x4c0)
 label(x4c1)
 label(x4c3)
 label(x4c4)
@@ -100,6 +101,7 @@ label(x4u7)
 label(x4u3)
 label(x4u4)
 label(x4u5)
+label(x4u0)
 label(x4u6)
 label(x4udone)
 label(x4load)
@@ -170,6 +172,12 @@ x4check:
   cmp ecx,eax
   jae x4no
   movzx eax,byte ptr [ecx+09]
+  cmp eax,2B
+  jne x4c0
+  cmp byte ptr [ecx+0A],00
+  je x4c0
+  xor eax,eax
+x4c0:
   movzx eax,byte ptr [eax+x4flags]
   test eax,edx
   je x4no
@@ -743,6 +751,12 @@ x4u4:
   jne x4u5
   mov edx,3F800000
 x4u5:
+  cmp eax,16
+  jne x4u0
+  cmp word ptr [edi+0D],0103
+  je x4u6
+  mov edx,40000000
+x4u0:
   movzx eax,byte ptr [eax+x4privs]
   test eax,eax
   je x4u6
@@ -992,7 +1006,7 @@ x4x9:
 
 x4flags:
   db 03 03 03 03 03 03 03 03 83 03 03 03 03 03 03 83
-  db 03 03 8A 03 03 03 03 13 03 03 03 03 03 03 03 03
+  db 03 03 8A 03 03 03 03 03 03 03 03 03 03 03 03 03
   db 83 C1 03 03 03 03 03 03 03 03 03 1B 03 83 03 03
   db 03 03 03 03 03 03 03 03 83 82 03 03 80 07 03 03
   db 03 07 83 03 A3 03 03 03 03 03 86 03 03 03 03 03
@@ -1009,7 +1023,7 @@ x4flags:
   db 03 03 03 03 03 03 03 03 03 03 03 03 03 03 03 03
 x4privs:
   db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 68
-  db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  db 00 00 00 00 00 00 48 00 00 00 00 00 00 00 00 00
   db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
   db 00 5C 00 00 00 00 00 00 00 00 00 00 00 00 00 00
   db 00 00 00 00 00 00 00 60 00 00 00 00 00 00 00 00
