@@ -63,12 +63,22 @@ Boost啟動時，標題畫面與讀取畫面會顯示BOOST標誌。
 
 (1) 下載X4Boost_Steam.CT，開啟遊戲並選擇X4。
 
-(2) 用Cheat Engine開啟X4Boost_Steam.CT，選擇處理程序RXC1.exe。
+(2) 用Cheat Engine開啟X4Boost_Steam.CT，會自動連接遊戲；如果沒有，請選擇處理程序RXC1.exe。
+如果Cheat Engine詢問是否執行CT檔內的Lua script，請選擇「是」。
+
+![CT檔的項目](https://raw.githubusercontent.com/Appendko/RockmanX4Boost/master/images/steam_list_zh.png)
 
 (3) 勾選X4 BOOST，再點回遊戲視窗即可。取消勾選就會關閉Boost。
 Boost啟動時，標題畫面與讀取畫面會顯示BOOST標誌。
 離開遊戲視窗時遊戲會自動開啟選單，按Tab可以關閉。
 在遊戲中按Ctrl+L (或勾選Lights out) 可以啟動/取消關燈模式：地板與牆壁會消失，只留下遠景。預設為關閉，不論Boost是否啟動都可以使用。
+
+(4) 勾選Keyboard mapping就可以使用自己的按鍵，不論Boost是否啟動都可以使用。
+
+![鍵盤設定視窗](https://raw.githubusercontent.com/Appendko/RockmanX4Boost/master/images/steam_keys_zh.png)
+
+按鍵設定會記在你的電腦上。要恢復時，在選單中選擇遊戲預設，或取消勾選即可。
+視窗有英文、日文與繁體中文。
 
 --------------------------------------
 

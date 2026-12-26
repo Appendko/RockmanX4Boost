@@ -60,12 +60,22 @@ Enemies, bosses and stage effects are changed as in the BizHawk version.
 
 (1) Download `X4Boost_Steam.CT`, start the collection and choose X4.  
 
-(2) Open `X4Boost_Steam.CT` in Cheat Engine, and choose the process `RXC1.exe`.  
+(2) Open `X4Boost_Steam.CT` in Cheat Engine. It finds the game by itself; if it does not, choose the process `RXC1.exe`.  
+If Cheat Engine asks whether to run the Lua script of the table, choose Yes.  
+
+![Entries of the table](https://raw.githubusercontent.com/Appendko/RockmanX4Boost/master/images/steam_list_en.png)
 
 (3) Tick **X4 BOOST**, then click back into the game. Untick it to switch the mod off.  
 The BOOST logo appears on the title and loading screens while the mod is on.  
 The game opens its own menu when you leave its window; press Tab to close it.  
 Press CTRL-L in the game (or tick **Lights out**) for **lights out**: floors and walls become invisible, the far background stays. It starts off, and works with or without BOOST.  
+
+(4) Tick **Keyboard mapping** to use your own keys, with or without BOOST:  
+
+![Keyboard mapping window](https://raw.githubusercontent.com/Appendko/RockmanX4Boost/master/images/steam_keys_en.png)
+
+Your keys are remembered on your PC. To go back, choose **Game default** in the list, or untick the entry.  
+The window is available in English, Japanese and Traditional Chinese.  
 
 
 ## Usage: PS Version

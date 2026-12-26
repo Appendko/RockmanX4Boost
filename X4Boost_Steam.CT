@@ -13,10 +13,10 @@
 //   Knot Beret and small soldier: wait between attacks (PS1 timer 3) above 18 frames -&gt; 1.
 assert(0097F080,A1 40 B1 B9 01 C3)
 assert(0097F823,8D 98 A0 0D 00 00)
-aobscanmodule(x4updfn,RXC1.exe,8B 06 8B CE FF 50 28 8B F7 85 FF 75 97)
-aobscanmodule(x4globfn,RXC1.exe,8B 8E 48 82 02 00 8B 01 FF 50 34 8B 8E 48 82 02 00 8B 01 FF 50 2C)
-aobscanmodule(x4loadfn,RXC1.exe,8B 56 30 85 D2 74 51 0F BF 01 51)
-aobscanmodule(x4titlefn,RXC1.exe,5F 5E 5D 5B 81 C4 E0 00 00 00 C2 04 00)
+assert(005C3821,8B 06 8B CE FF 50 28 8B F7 85 FF 75 97)
+assert(0075AFC4,8B 8E 48 82 02 00 8B 01 FF 50 34 8B 8E 48 82 02 00 8B 01 FF 50 2C)
+assert(00A9E4E2,8B 56 30 85 D2 74 51 0F BF 01 51)
+assert(00AA31C8,5F 5E 5D 5B 81 C4 E0 00 00 00 C2 04 00)
 assert(00F5EE68,00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00)
 assert(00F5F068,00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00)
 alloc(x4mem,32768)
@@ -158,11 +158,7 @@ label(x4rnd)
 label(x4uback)
 label(x4tick)
 label(x4gback)
-registersymbol(x4updfn)
-registersymbol(x4globfn)
 registersymbol(x4count)
-registersymbol(x4loadfn)
-registersymbol(x4titlefn)
 
 x4mem:
 x4check:
@@ -1768,22 +1764,22 @@ x4lbuf:
   dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
   dd 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
 
-x4updfn:
+005C3821:
   jmp x4upd
   nop
   nop
 x4uback:
 
-x4globfn:
+0075AFC4:
   jmp x4glob
   nop
 x4gback:
 
-x4loadfn:
+00A9E4E2:
   jmp x4load
 x4lback:
 
-x4titlefn:
+00AA31C8:
   jmp x4title
   nop
   nop
@@ -1798,24 +1794,562 @@ x4tback:
   db 00 00 83 F8 C4 FC 48 FD CD FD 31 FE B5 FA F7 FA 9C F7 C7 A8 4A B9 52 D2 41 BC A5 C8 08 AD 28 D9
 
 [DISABLE]
-x4titlefn:
+00AA31C8:
   db 5F 5E 5D 5B 81 C4 E0 00 00 00
-x4loadfn:
+00A9E4E2:
   db 8B 56 30 85 D2
 00F5EE68:
   db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
 00F5F068:
   db 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-x4updfn:
+005C3821:
   db 8B 06 8B CE FF 50 28
-x4globfn:
+0075AFC4:
   db 8B 8E 48 82 02 00
-unregistersymbol(x4updfn)
-unregistersymbol(x4globfn)
 unregistersymbol(x4count)
-unregistersymbol(x4loadfn)
-unregistersymbol(x4titlefn)
 // The memory is kept on purpose: the game may still be drawing with it in this frame.
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>5</ID>
+      <Description>"Keyboard mapping (X1-X4 and menus)"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+-- draws keyboard keys on one 60x60 picture (same look as the game's) and packs it as DXT5 (3600 bytes)
+-- picture format of the game: alpha = brightness, green = visible, red = blue = 123 (grey)
+-- key = {x0,y0,x1,y1, text = {lines} or arrow = 1 up, 2 down, 3 left, 4 right}; neither = empty key
+local keybmp
+local function keyText(keys)                        -- returns brightness of the letters, 60x60, 0..255
+  keybmp = keybmp or createBitmap(60,60)
+  local c = keybmp.Canvas
+  c.Brush.Style = "bsSolid"; c.Brush.Color = 0; c.fillRect(0,0,60,60)
+  c.Font.Name = "Arial"; c.Font.Style = "[fsBold]"; c.Font.Color = 0xFFFFFF; c.Font.Quality = "fqAntialiased"
+  for _,q in ipairs(keys) do if q.text then
+    local lines, size, room = q.text, q[4]-q[2]+1, (q[3]-q[1]+1)*4//5
+    local px = #lines &gt; 1 and 15 or size*3//5
+    local function widest() local w = 0 for _,s in ipairs(lines) do w = math.max(w, c.getTextWidth(s)) end return w end
+    repeat c.Font.Height = -px; px = px - 1 until widest() &lt;= room or px &lt; 8
+    local h = c.getTextHeight("X"); if #lines &gt; 1 then h = h - 3 end
+    c.Brush.Style = "bsClear"
+    local y = q[2] + size*46//100 - h*#lines//2
+    for i,s in ipairs(lines) do c.textOut((q[1]+q[3]+1)//2 - c.getTextWidth(s)//2, y + (i-1)*h, s) end
+  end end
+  return function(x,yy) return (c.getPixel(x,yy) &gt;&gt; 8) &amp; 255 end
+end
+local function arrowInk(q,x,y)                      -- how much of the pixel is inside the arrow, 0..1
+  local size = q[3]-q[1]+1; local cx, cy, b, d = (q[1]+q[3]+1)/2, q[2]+size*0.45, size/4, size*3/16
+  local n = 0
+  for i=1,7,2 do for j=1,7,2 do
+    local u,v = x+i/8-cx, y+j/8-cy
+    if q.arrow &gt; 2 then u,v = v,u end               -- v = along the arrow, u = across
+    if q.arrow % 2 == 0 then v = -v end
+    if v &gt;= -d and v &lt;= d and math.abs(u) &lt;= b*(v+d)/(2*d) then n = n+1 end
+  end end
+  return n/16
+end
+local function corner(x,y,x0,y0,x1,y1,r)            -- how much of the pixel is inside a rounded box, 0..1
+  local dx = math.max(x0+r-x, x-(x1-r), 0); local dy = math.max(y0+r-y, y-(y1-r), 0)
+  return math.max(0, math.min(1, r + 0.5 - math.sqrt(dx*dx+dy*dy)))
+end
+function keyPicture(keys)
+  local ink, L, M = keyText(keys), {}, {}
+  for y=0,59 do for x=0,59 do
+    local v, vis = 0, 0
+    for _,q in ipairs(keys) do local x0,y0,x1,y1 = q[1],q[2],q[3],q[4]
+      if x &gt;= x0-1 and x &lt;= x1+1 and y &gt;= y0-1 and y &lt;= y1+1 then
+        vis = math.max(vis, corner(x,y,x0,y0,x1,y1,4))
+        local low = y1 - (y1-y0 &gt; 30 and 6 or 5)
+        local lip = 33*corner(x,y,x0+2,y0+2,x1-2,y1-2,3)
+        local f = corner(x,y,x0+2,y0+2,x1-2,low,3); local w = lip + (60 + (y-y0-2)*18/(low-y0-2) - lip)*f
+        if q.arrow then w = w + (255-w)*arrowInk(q,x,y) end
+        v = math.max(v,w)
+      end
+    end
+    local t = ink(x,y)/255; v = v + (255-v)*t
+    L[y*60+x] = math.floor(v+0.5); M[y*60+x] = vis
+  end end
+  local out = {}
+  for by=0,56,4 do for bx=0,56,4 do
+    local hi,lo = 0,255
+    for k=0,15 do local v = L[(by+k//4)*60+bx+k%4]; hi = math.max(hi,v); lo = math.min(lo,v) end
+    local a,g = 0,0
+    for k=0,15 do
+      local p = (by+k//4)*60+bx+k%4
+      if hi &gt; lo then local s = math.floor((hi-L[p])*7/(hi-lo)+0.5); a = a | ((s==0 and 0 or s==7 and 1 or s+1) &lt;&lt; (3*k)) end
+      local s = math.floor((1-M[p])*3+0.5); g = g | ((s==0 and 0 or s==3 and 1 or s+1) &lt;&lt; (2*k))
+    end
+    out[#out+1] = string.pack("&lt;BBI6I2I2I4", hi, lo, a, 0x7FEF, 0x780F, g)
+  end end
+  return table.concat(out)
+end
+-- letters for X4's small grey keys: w x h dots, hard edges. vk name as text, or arrow. Returns a function(x,y) -&gt; true = letter
+function smallInk(w,h,q)
+  if q.arrow then local b = {(w-12)//2,(h-10)//2,(w-12)//2+11,0,arrow=q.arrow}; b[2] = (h-11)//2; return function(x,y) return arrowInk(b,x,y) &gt;= 0.5 end end
+  keybmp = keybmp or createBitmap(60,60); local c, s = keybmp.Canvas, q.text and q.text[1] or ""
+  c.Brush.Style = "bsSolid"; c.Brush.Color = 0; c.fillRect(0,0,60,60)
+  c.Font.Name = "Arial"; c.Font.Style = "[]"; c.Font.Color = 0xFFFFFF; c.Font.Quality = "fqNonAntialiased"
+  local px = h*4//3; repeat c.Font.Height = -px; px = px-1 until c.getTextWidth(s) &lt;= w+1 or px &lt; 8
+  c.textOut(20,20,s); local x0,y0,x1,y1 = 60,60,-1,-1; local d = {}
+  for y=14,45 do for x=14,59 do if (c.getPixel(x,y) &amp; 255) &gt; 127 then d[y*60+x] = true; x0,x1 = math.min(x0,x),math.max(x1,x); y0,y1 = math.min(y0,y),math.max(y1,y) end end end
+  local ox, oy = x0-(w-(x1-x0+1))//2, y0-(h-(y1-y0+1))//2   -- in the middle
+  return function(x,y) return d[(y+oy)*60+x+ox] or false end
+end
+-- the same for long names and signs, drawn by hand in 12 x 11 dots: name = as in NAME ("Page|Down"). nil = use smallInk
+local TINY = {A=25755,B=65656,C=34443,D=65556,E=74647,F=74644,G=34553,H=55755,I=72227,K=55655,L=44447,M=57755,N=65555,O=75557,P=65644,R=65655,S=34216,T=72222,U=55557,
+  ["0"]=75557,["1"]=26227,["2"]=71747,["3"]=71717,["4"]=55711,["5"]=74717,["6"]=74757,["7"]=71122,["8"]=75757,["9"]=75717,["+"]=2720,["-"]=700,["*"]=5250,["/"]=11244,["."]=2}
+local WORD = {Back="BAK",Tab="TAB",Esc="ESC",Space="SPC",Caps="CAP",Page="PG",Up="UP",Down="DN",End="END",Home="HOM",Ins="INS",Del="DEL",Num="NUM",Shift="SFT",Ctrl="CTL",Alt="ALT"}
+local SIGN = {Enter={0,2,"..........#","..........#","...#......#","..##......#",".##########","..##.......","...#......."},
+  ["["]={4,1,"####","#...","#...","#...","#...","#...","#...","#...","####"},["]"]={4,1,"####","...#","...#","...#","...#","...#","...#","...#","####"},
+  ["/"]={3,1,".....#",".....#","....#.","....#.","...#..","..#...",".#....",".#....","#.....","#....."},["\\"]={3,1,"#.....","#.....",".#....",".#....","..#...","...#..","....#.","....#.",".....#",".....#"},
+  ["."]={5,8,"##","##"},[","]={5,7,"##","##",".#","#."},[";"]={5,2,"##","##","..","..","##","##",".#","#."},["'"]={5,1,"##","##","##"},["`"]={4,1,"##..",".##.","..##"},
+  ["-"]={3,5,"######"},["="]={3,4,"######","......","######"}}
+function tinyInk(name)
+  local d = {}
+  local g = SIGN[name]
+  if g then for j=3,#g do for i=1,#g[j] do if g[j]:sub(i,i) == "#" then d[(g[2]+j-3)*12+g[1]+i-1] = true end end end
+  elseif #name &gt; 1 then
+    local l = {}; for s in name:gmatch("[^|]+") do l[#l+1] = WORD[s] or s end
+    for n,s in ipairs(l) do local x0, y0 = (12-(#s*4-1))//2, #l == 1 and 3 or (n-1)*6
+      for i=1,#s do local v = string.format("%05d",TINY[s:sub(i,i)])
+        for r=1,5 do local bits = tonumber(v:sub(r,r)); for c=0,2 do if bits &gt;&gt; (2-c) &amp; 1 == 1 then d[(y0+r-1)*12+x0+(i-1)*4+c] = true end end end
+      end
+    end
+  else return nil end
+  return function(x,y) return d[y*12+x] or false end
+end
+-- Keyboard mapping form for Mega Man X Legacy Collection (RXC1.exe). Memory only: no game file or save file is changed.
+x4k = x4k or {}
+local K = x4k
+-- default key, column and row in the picture sheet. 1-7: Z X A D C S V, then "Advanced": Up Down Left Right Space Tab Enter Esc
+local ACT = {{0x5A,2,0},{0x58,0,0},{0x41,3,0},{0x44,4,0},{0x43,5,0},{0x53,1,0},{0x56,7,0},
+  {0x26,7,1},{0x28,6,1},{0x25,2,2},{0x27,3,2},{0x20,4,1},{0x09,5,1},{0x0D,4,3},{0x1B,2,1}}
+local BASIC = 7
+local START = {0x58,0x43,0x5A,0x41,0x53,0x56,0x46}   -- "My own keys" before the player changes them: X C Z A S V F
+local ARROW = {[0x26]=1,[0x28]=2,[0x25]=3,[0x27]=4}
+-- pictures with other keys: column, row, {key, place}. I J K L also move, W and E are used in a menu
+local TOP,LOW1,LOW2,LOW3,ONE = {20,10,39,29},{1,29,20,48},{20,29,39,48},{39,29,58,48},{10,10,49,49}
+local MORE = {{3,1,{0x26,TOP},{0x25,LOW1},{0x28,LOW2},{0x27,LOW3}}, {1,1,{0x49,TOP},{0x4A,LOW1},{0x4B,LOW2},{0x4C,LOW3}},
+  {0,2,{0x26,{17,3,42,28}},{0x28,{17,31,42,56}}}, {1,2,{0x25,{2,17,27,42}},{0x27,{31,17,56,42}}}, {1,3,{0x4A,{2,17,27,42}},{0x4C,{31,17,56,42}}},
+  {4,2,{0x4B,ONE}},{5,2,{0x49,ONE}},{6,2,{0x57,ONE}},{7,2,{0x45,ONE}}}
+local NAME = {[8]="Back",[9]="Tab",[0x0D]="Enter",[0x1B]="Esc",[0x20]="Space",[0x25]="Left",[0x26]="Up",[0x27]="Right",[0x28]="Down",[0x14]="Caps",[0x21]="Page|Up",[0x22]="Page|Down",[0x23]="End",[0x24]="Home",[0x2D]="Ins",[0x2E]="Del",
+  [0x6A]="Num|*",[0x6B]="Num|+",[0x6D]="Num|-",[0x6E]="Num|.",[0x6F]="Num|/",
+  [0xA0]="L|Shift",[0xA1]="R|Shift",[0xA2]="L|Ctrl",[0xA3]="R|Ctrl",[0xA4]="L|Alt",[0xA5]="R|Alt",
+  [0xBA]=";",[0xBB]="=",[0xBC]=",",[0xBD]="-",[0xBE]=".",[0xBF]="/",[0xC0]="`",[0xDB]="[",[0xDC]="\\",[0xDD]="]",[0xDE]="'"}
+for i=0x30,0x5A do if i &lt;= 0x39 or i &gt;= 0x41 then NAME[i] = string.char(i) end end
+for i=0,9 do NAME[0x60+i] = "Num|"..i end
+for i=1,12 do if i ~= 10 then NAME[0x6F+i] = "F"..i end end
+local function show(vk) return (NAME[vk]:gsub("|"," ")) end
+
+-- X4's own small grey keys: 1 byte per dot. path, height, rows to keep, place in our block, rows y0..y1 to write, work buffer;
+-- keys: default key, x, y, w, h of the letter area, colour of the face, colour of the letter
+local function cells(list)
+  local t = {}
+  for i,vk in ipairs{0x44,0x46,0x43,0x56,0x41,0x5A,0x53,0x58} do t[i] = {vk,list[i][1]*16+2,list[i][2]*16+2,12,11,i&lt;5 and 9 or 12,i&lt;5 and 14 or 10} end
+  return t
+end
+local GREY = {
+  {path="X4\\chr\\moji\\moji1\\moji1_000_keyboard", h=256, rows=256, keep=0x24000, y0=224, y1=256, work=0x3D000,
+   keys=cells{{13,14},{14,14},{15,14},{0,15},{1,15},{2,15},{3,15},{4,15}}},
+  {path="X4\\chr\\moji\\moji1_eng\\moji1_eng_000_keyboard", h=256, rows=48, keep=0x34000, y0=32, y1=48, work=0x3F000,
+   keys=cells{{4,2},{5,2},{6,2},{7,2},{8,2},{9,2},{10,2},{11,2}}}}
+
+-- ---------- game side ----------
+local H1, OLD1 = 0x5AAE3D, {0x8B,0xC6,0x8B,0xCE,0xC1,0xE8,0x05}   -- key loop with GetAsyncKeyState
+local H2, OLD2 = 0x5AAD8C, {0x85,0xF6,0x74,0x18,0x8B,0xC6}        -- key loop with DirectInput
+local function same(a,t) local b = readBytes(a,#t,true); if not b or #b &lt; #t then return false end
+  for i=1,#t do if b[i] ~= t[i] then return false end end return true end
+local function aa(s) local ok,e = autoAssemble(s); if not ok then error("could not write to the game: "..tostring(e)) end end
+local MAGIC = 0x334D4B58
+local function jumpsToUs()                            -- block of an earlier Cheat Engine session?
+  local b = readBytes(H1,1,true); if not b or b[1] ~= 0xE9 then return nil end
+  local m = ((H1+5+readInteger(H1+1)) &amp; 0xFFFFFFFF) - 0x300
+  return readInteger(m) == MAGIC and m or nil
+end
+local function install()
+  K.mem = jumpsToUs(); if K.mem then return end
+  if not (same(H1,OLD1) and same(H2,OLD2)) then error("this game version is not supported") end
+  local m = allocateMemory(0x42000); if not m or m == 0 then error("no memory") end
+  K.mem = m
+  aa(string.format([[
+%X:
+dd %X
+%X:
+movzx eax,byte ptr [esi+%X]
+test eax,eax
+je 5AAE51
+mov ecx,eax
+shr eax,5
+jmp 5AAE44
+%X:
+movzx esi,byte ptr [esi+%X]
+test esi,esi
+je 5AADA8
+mov eax,esi
+jmp 5AAD92
+%X:
+push 0
+push [%X]
+push [%X]
+push %X
+push 0
+push [%X]
+mov eax,[%X]
+push eax
+mov eax,[eax]
+call dword ptr [eax+88]
+mov [%X],1
+xor eax,eax
+ret 4
+%X:
+push esi
+push edi
+push ebx
+push %X
+push 0
+push %X
+mov eax,[%X]
+push eax
+mov eax,[eax]
+call dword ptr [eax+124]
+mov ebx,2
+test eax,eax
+jne %X
+push [%X]
+push [%X]
+mov eax,[%X]
+push eax
+mov eax,[eax]
+call dword ptr [eax+84]
+push %X
+push 0
+push 1
+push 0
+mov eax,[%X]
+push eax
+mov eax,[eax]
+call dword ptr [eax+28]
+mov ebx,3
+test eax,eax
+jne %X
+mov esi,[%X]
+mov edi,[%X]
+mov edx,[%X]
+cld
+@@:
+push esi
+mov ecx,[%X]
+repe movsd
+pop esi
+add esi,[%X]
+dec edx
+jne @b
+mov ebx,1
+jmp %X
+]], m,MAGIC, m+0x300,m+0x100, m+0x340,m+0x200,
+    m+0x400, m+0x614,m+0x610,m+0x620,m+0x60C,m+0x608, m+0x600,
+    m+0x480, m+0x640,m+0x650,m+0x608, m+0x5D0, m+0x60C,m+0x640,m+0x608, m+0x644,m+0x640, m+0x5C0,
+    m+0x644,m+0x688,m+0x690,m+0x68C,m+0x648, m+0x5B0))
+  aa(string.format([[
+%X:
+push 0
+mov eax,[%X]
+push eax
+mov eax,[eax]
+call dword ptr [eax+2C]
+jmp %X
+%X:
+mov eax,[%X]
+push eax
+mov eax,[eax]
+call dword ptr [eax+8]
+jmp %X
+%X:
+mov [%X],ebx
+pop ebx
+pop edi
+pop esi
+xor eax,eax
+ret 4
+]], m+0x5B0,m+0x640,m+0x5C0, m+0x5C0,m+0x640,m+0x5D0, m+0x5D0,m+0x600))
+end
+local function hook(on)
+  local function put(a,old,code)
+    local b = old
+    if on then local d = (K.mem+code-a-5) &amp; 0xFFFFFFFF; b = {0xE9,d&amp;255,(d&gt;&gt;8)&amp;255,(d&gt;&gt;16)&amp;255,(d&gt;&gt;24)&amp;255}; while #b &lt; #old do b[#b+1] = 0x90 end end
+    fullAccess(a,#old); writeBytes(a,b)
+  end
+  put(H2,OLD2,0x340); put(H1,OLD1,0x300)
+end
+local function writeMap(keys)
+  local t = {} for i=0,255 do t[i+1] = i end
+  for _,a in ipairs(ACT) do t[a[1]+1] = 0 end         -- the old key stops working ...
+  for i,a in ipairs(ACT) do t[keys[i]+1] = a[1] end   -- ... unless it has a new action
+  writeBytes(K.mem+0x200,t)
+  t[0x11],t[0x12],t[0x13] = 0,0,0                      -- Shift, Ctrl, Alt: the game makes them from the left / right keys
+  writeBytes(K.mem+0x100,t)
+end
+local function run(code)
+  local m = K.mem; writeInteger(m+0x600,0); aa(string.format("createthread(%X)",m+code))
+  for i=1,200 do local r = readInteger(m+0x600); if r ~= 0 then return r == 1 end sleep(5) end
+  return false
+end
+local NAMEHEX = "62 74 6E 5F 69 63 6F 6E 5F 70 63 62 5F 30 30 5F 49 44 5F 48 51 00"   -- btn_icon_pcb_00_ID_HQ
+local function sheet()                                -- the loaded picture sheet: its Direct3D texture
+  local function check(a)
+    if readString(a,12) ~= "btn_icon_pcb" then return nil end
+    local t = readInteger(a+0xB0); if not t or t == 0 then return nil end
+    if readInteger(t) == 0xF1D390 and readInteger(t+0x20) == 0x01000200 and readInteger(t+0x30) == 0x4D then return readInteger(t+0x34) end
+  end
+  local r = K.nameAt and check(K.nameAt); if r and r ~= 0 then return r end
+  K.nameAt = nil; if K.wait and K.wait &gt; os.time() then return nil end
+  local l = AOBScan(NAMEHEX,"+W-C")
+  if l then for i=0,l.Count-1 do local a = tonumber(l[i],16); r = check(a); if r and r ~= 0 then K.nameAt = a break end end l.destroy() end
+  if not K.nameAt then K.wait = os.time()+5; return nil end
+  return r
+end
+local function box(x,y,w,h,pitch,src) local m = K.mem
+  for i,v in ipairs{x,y,0,x+w,y+h,1} do writeInteger(m+0x620+4*(i-1),v) end; writeInteger(m+0x610,src); writeInteger(m+0x614,pitch) end
+local function face(vk,b)                             -- one key for keyPicture; vk = nil: empty key
+  if vk == 0x20 and b == ONE then b = {1,10,58,49} end   -- wide, like the game's own Space key
+  local q = {b[1],b[2],b[3],b[4]}
+  if ARROW[vk] then q.arrow = ARROW[vk]
+  elseif vk then
+    q.text = {}; for s in NAME[vk]:gmatch("[^|]+") do q.text[#q.text+1] = s end
+    if b[3]-b[1] &lt; 30 then local s = q.text[#q.text]; q.text = {#s &gt; 3 and s:sub(1,2) or s} end   -- small key: "Num 8" = 8, "L Shift" = Sh
+  end
+  return q
+end
+local function keep(tex,w,h,fmt,to,rowbytes,rows)      -- copies the picture into our block (once), to put it back later
+  local m = K.mem; writeInteger(m+0x60C,tex)
+  for i,v in ipairs{w,h,1,1,fmt,1,0,3,0,0x20000,0} do writeInteger(m+0x650+4*(i-1), v) end   -- staging texture, CPU read
+  writeInteger(m+0x688,m+to); writeInteger(m+0x68C,rowbytes//4); writeInteger(m+0x690,rows)
+  return run(0x480)
+end
+local function draw(keys)                             -- keys = nil: original pictures
+  local tex = sheet(); if not tex then return false end
+  local m, r = K.mem, readInteger(0x1B410F4); writeInteger(m+0x608, readInteger(r+0xA0)); writeInteger(m+0x60C, tex)
+  if readInteger(m+4) ~= 1 then if not keep(tex,512,256,77,0x2000,2048,60) then return false end writeInteger(m+4,1) end   -- keep the original pictures once
+  box(0,0,480,240,2048,m+0x2000); local ok = run(0x400)
+  if keys then
+    local now,used = {},{}
+    for i,a in ipairs(ACT) do now[a[1]] = keys[i]; if keys[i] ~= a[1] then used[keys[i]] = true end end
+    local function put(col,row,list) writeBytes(m+0x1000,{keyPicture(list):byte(1,-1)}); box(col*60,row*60,60,60,240,m+0x1000); ok = run(0x400) and ok end
+    for i,a in ipairs(ACT) do if keys[i] ~= a[1] then put(a[2],a[3],{face(keys[i],ONE)}) end end
+    for _,c in ipairs(MORE) do local list,new = {},false
+      for i=3,#c do local vk,b = c[i][1],c[i][2]
+        local v = now[vk]; if not v then v = not used[vk] and vk or nil end   -- I J K L W E: empty when you use them for something else
+        new = new or v ~= vk; list[#list+1] = face(v,b)
+      end
+      if new then put(c[1],c[2],list) end
+    end
+  end
+  K.drawn = tex; return ok
+end
+
+-- X4's grey keys. X4 loads them at each start, so they are written again and again while X4 is open
+local function greyTex(g,a)                           -- a = address of the path; the texture pointer is 0xCC behind it
+  if not a or readString(a,#g.path+1) ~= g.path then return nil end
+  local t = readInteger(a+0xCC); if not t or t == 0 or readInteger(t) ~= 0xF1D390 then return nil end
+  local f = readInteger(t+0x30); if (readInteger(t+0x20) &amp; 0x3FFFFFFF) ~= (g.h &lt;&lt; 16 | 256) or f &lt; 0x3C or f &gt; 0x41 then return nil end
+  local d = readInteger(t+0x34); if d and d ~= 0 then return d,f end
+end
+local function greyScan()
+  local l = AOBScan("5F 30 30 30 5F 6B 65 79 62 6F 61 72 64 00","+W-C"); if not l then return end   -- _000_keyboard
+  for i=0,l.Count-1 do local e = tonumber(l[i],16)+13
+    for _,g in ipairs(GREY) do local a = e-#g.path; if greyTex(g,a) then g.at = a end end
+  end
+  l.destroy()
+end
+local function greyDraw(g,keys)                       -- keys = nil: original
+  local tex,f = greyTex(g,g.at); if not tex then g.at = nil return end
+  local m, n = K.mem, 0; for i,q in ipairs(GREY) do if q == g then n = i end end
+  local flag = m+4+4*n; local r = readInteger(0x1B410F4); writeInteger(m+0x608, readInteger(r+0xA0))
+  if readInteger(flag) == 0 then
+    if not keep(tex,256,g.h,f,g.keep,256,g.rows) then return end
+    local ok = true; for _,c in ipairs(g.keys) do ok = ok and readBytes(m+g.keep+(c[3]+c[5]-1)*256+c[2]+4,1) == c[6] end
+    writeInteger(flag, ok and 1 or 2); g.sig = nil
+  end
+  if readInteger(flag) ~= 1 then return end            -- not the picture we know: leave it alone
+  local src = m+g.keep+g.y0*256
+  if keys then
+    local sig = table.concat(keys," ")
+    if g.sig ~= sig then
+      local now,used = {},{}; for i,a in ipairs(ACT) do now[a[1]] = keys[i]; if keys[i] ~= a[1] then used[keys[i]] = true end end
+      local b = readBytes(src,(g.y1-g.y0)*256,true)
+      for _,c in ipairs(g.keys) do local vk,x,y,w,h,back,ink = table.unpack(c)
+        local v = now[vk]; if not v then v = not used[vk] and vk or 0 end
+        if v ~= vk then
+          local q = face(v ~= 0 and v or nil,{0,0,19,19})
+          local on = v ~= 0 and not ARROW[v] and tinyInk(NAME[v])
+          if not on then local f = smallInk(10,10,q); on = function(i,j) return i &gt; 0 and i &lt; 11 and j &gt; 0 and f(i-1,j-1) end end
+          for j=0,h-1 do for i=0,w-1 do b[(y-g.y0+j)*256+x+i+1] = on(i,j) and ink or back end end
+        end
+      end
+      writeBytes(m+g.work,b); g.sig = sig
+    end
+    src = m+g.work
+  end
+  writeInteger(m+0x60C,tex); box(0,g.y0,256,g.y1-g.y0,256,src); run(0x400)
+end
+function K.greyInfo() local t = {} for i,g in ipairs(GREY) do t[i] = g.at and readInteger(K.mem+4+4*i) or "-" end return table.concat(t," ") end
+local function grey(keys,all)                         -- all = also when the keys are the game's own
+  local mgr = readInteger(0x1B9B140) or 0             -- X4 is open?
+  local place = mgr ~= 0 and ((readInteger(mgr+0xA4) or 0) &amp; 0xFFFF)*256 + (readBytes(mgr+0x60,1) or 0) or -1
+  if place ~= K.place then K.place = place; K.tries = 0 end
+  for _,g in ipairs(GREY) do if g.at and not greyTex(g,g.at) then g.at = nil end end
+  local need = not (GREY[1].at or GREY[2].at)
+  if place &gt;= 0 and need and K.tries &lt; 4 and (K.next or 0) &lt;= os.time() then K.tries = K.tries+1; K.next = os.time()+2; greyScan() end
+  local own = false; if keys then for i,a in ipairs(ACT) do own = own or keys[i] ~= a[1] end end
+  if own or all then for _,g in ipairs(GREY) do if g.at then greyDraw(g,own and keys or nil) end end end
+end
+
+-- ---------- settings ----------
+local function defaults() local t = {} for i,a in ipairs(ACT) do t[i] = a[1] end return t end
+local function startKeys() local t = defaults(); for i,v in ipairs(START) do t[i] = v end return t end
+local function double(keys) local seen,bad = {},{} for i,v in ipairs(keys) do if seen[v] then bad[i],bad[seen[v]] = true,true end seen[v] = i end return bad end
+local function load()
+  local s = getSettings("X4Boost"); local t = {}
+  for v in tostring(s.Value["Keys"] or ""):gmatch("%d+") do t[#t+1] = tonumber(v) end
+  if #t == BASIC then for i=BASIC+1,#ACT do t[i] = ACT[i][1] end end   -- saved by the first test version
+  if #t ~= #ACT or next(double(t)) then t = startKeys() end
+  for _,v in ipairs(t) do if not NAME[v] then t = startKeys() break end end
+  return t, s.Value["Pictures"] ~= "0", s.Value["Use"] == "game"
+end
+local function store(keys,pic,game) local s = getSettings("X4Boost"); s.Value["Keys"] = table.concat(keys," "); s.Value["Pictures"] = pic and "1" or "0"; s.Value["Use"] = game and "game" or "own" end
+
+function K.apply(keys,pic)
+  K.keys, K.pic = keys, pic; writeMap(keys); hook(true)
+  K.shown = draw(pic and keys or nil); pcall(grey,pic and keys or nil,true); return K.shown
+end
+function K.watch()                                    -- the game loaded its pictures again (or later): draw again
+  if not K.mem or getOpenedProcessID() ~= K.pid or not jumpsToUs() then return end
+  local t = sheet(); if t and (t ~= K.drawn or not K.shown) then K.shown = draw(K.pic and K.keys or nil) end
+  grey(K.pic and K.keys or nil)
+end
+
+-- ---------- form ----------
+local LANG = {
+ {"English", cap="Keyboard mapping - X1, X2, X3, X4 and menus", h={"Action","In-Game Default Key","Your Key"},
+  act={"Jump / confirm","Attack","Dash / back","Previous weapon","Next weapon","Special (X4 only)","Giga attack (X4 only)","Up","Down","Left","Right","Start / pause","Collection menu","Confirm (menus)","Back (menus)"},
+  lay={"Game default","My own keys"}, more="Advanced &gt;&gt;", less="&lt;&lt; Advanced", ijkl="I, J, K, L also move, unless you use them here.",
+  press="press a key", twice="  (used twice)", ask="Press the new key. Esc = keep the old one.", bad="One key is used twice. Please change one of them.",
+  idle="Click a key to change it, then click Apply.", pic="Show my keys in the game", apply="Apply", reset="Reset my keys", fixed="These are the game's own keys. Choose \"My own keys\" above to change them.",
+  done="Done. Your keys work now.", later="Your keys work now. The pictures follow when the game has loaded them.", err="Error: ",
+  notes={"Arrows, Space, Tab, Enter and Esc: click Advanced.","If you changed the controls in a game's own OPTION, the actions there differ.","Closing this window keeps your keys. Untick the entry to go back to normal."}},
+ {"日本語", cap="キーボード設定 - X1・X2・X3・X4・メニュー共通", h={"操作","ゲームの初期キー","使うキー"},
+  act={"ジャンプ / 決定","攻撃","ダッシュ / 戻る","武器切り替え(前)","武器切り替え(次)","特殊攻撃(X4のみ)","ギガアタック(X4のみ)","上","下","左","右","スタート / ポーズ","コレクションメニュー","決定(メニュー)","戻る(メニュー)"},
+  lay={"ゲームの初期設定","自分のキー"}, more="詳細設定 &gt;&gt;", less="&lt;&lt; 詳細設定", ijkl="I・J・K・L でも移動できます(他の操作に使った場合を除く)。",
+  press="キーを押す", twice="  (重複)", ask="新しいキーを押してください。Esc = 変更しない", bad="同じキーが2回使われています。どちらかを変更してください。",
+  idle="キーをクリックして変更し、「適用」を押してください。", pic="ゲーム画面にも表示する", apply="適用", reset="キーをリセット", fixed="ゲームの初期キーです。変更するには上で「自分のキー」を選んでください。",
+  done="適用しました。", later="キーは使えます。画面のキー表示は、ゲームの読み込み後に変わります。", err="エラー: ",
+  notes={"矢印、Space、Tab、Enter、Esc は「詳細設定」で変更できます。","各ゲームの OPTION で操作を変えた場合、操作名は一致しません。","この窓を閉じてもキーはそのままです。元に戻すにはチェックを外してください。"}},
+ {"繁體中文", cap="鍵盤設定 - X1、X2、X3、X4 與選單共用", h={"動作","遊戲預設按鍵","自訂按鍵"},
+  act={"跳躍 / 決定","攻擊","衝刺 / 返回","上一個武器","下一個武器","X 能源砲 / 必殺技(僅 X4)","千兆攻擊(僅 X4)","上","下","左","右","開始 / 暫停","合集選單","決定(選單)","返回(選單)"},
+  lay={"遊戲預設","自訂按鍵"}, more="進階 &gt;&gt;", less="&lt;&lt; 進階", ijkl="I、J、K、L 也可以移動(除非已設為其他動作)。",
+  press="請按下按鍵", twice="  (重複)", ask="請按下新的按鍵。Esc = 不變更", bad="有按鍵重複，請更改其中一個。",
+  idle="點選按鍵即可更改，完成後按「套用」。", pic="在遊戲畫面顯示自訂按鍵", apply="套用", reset="重設自訂按鍵", fixed="目前是遊戲預設按鍵。要更改請在上方選「自訂按鍵」。",
+  done="已套用，可以使用新的按鍵。", later="新的按鍵已可使用。遊戲載入圖示後，畫面才會更新。", err="錯誤: ",
+  notes={"方向鍵、Space、Tab、Enter、Esc 請按「進階」更改。","若曾在各遊戲的 OPTION 更改操作，動作名稱會不一致。","關閉此視窗後按鍵設定仍有效。取消勾選即可恢復原狀。"}}}
+local function title(f,s)                             -- in dark mode Windows can turn letters of another language into "?": hand the text over directly
+  if f.Caption ~= s then f.Caption = s end
+  local m = createMemoryStream(); for _,c in utf8.codes(s.."\0") do m.writeByte(c &amp; 255); m.writeByte(c &gt;&gt; 8) end
+  pcall(executeCodeLocalEx,"user32.DefWindowProcW",f.Handle,0xC,0,m.Memory); m.destroy()
+end
+local function firstLang()                            -- remembered, or the language of Windows
+  local n = tonumber(getSettings("X4Boost").Value["Language"]); if n and LANG[n] then return n end
+  local ok,id = pcall(executeCodeLocal,"kernel32.GetUserDefaultUILanguage"); id = ok and tonumber(id) or 0
+  return ({[0x11]=2,[0x04]=3})[id &amp; 0x3FF] or 1
+end
+function K.open()
+  local keys,pic,game = load(); local new = {table.unpack(keys)}; local T = LANG[firstLang()]
+  local f = createForm(false); K.form = f; f.BorderStyle = "bsDialog"
+  local k = getScreenDPI and getScreenDPI()/96 or 1; local function S(v) return math.floor(v*k+0.5) end
+  f.ClientWidth = S(470); f.ClientHeight = S(436); f.Position = "poScreenCenter"
+  local function text(x,y,bold) local l = createLabel(f); l.Left = S(x); l.Top = S(y); if bold then l.Font.Style = "[fsBold]" end return l end
+  local function button(x,y,w) local b = createButton(f); b.Left = S(x); b.Top = S(y); b.Width = S(w); b.Height = S(27); return b end
+  local lang = createComboBox(f); lang.Style = "csDropDownList"; lang.Left = S(354); lang.Top = S(10); lang.Width = S(100)
+  for i,l in ipairs(LANG) do lang.Items.add(l[1]); if l == T then lang.ItemIndex = i-1 end end
+  local head = {text(16,46,true),text(186,46,true),text(340,46,true),text(486,46,true),text(656,46,true),text(810,46,true)}
+  local more, wide, ijkl = button(16,8,120), false, text(486,350)
+  local lay, quiet = createComboBox(f), false; lay.Style = "csDropDownList"; lay.Left = S(146); lay.Top = S(10); lay.Width = S(198)
+  local act, btn, notes, waiting, armed, msg, held = {}, {}, {}, nil, false, nil, nil
+  local info = text(16,318); local cb = createCheckBox(f); cb.Left = S(16); cb.Top = S(344); cb.Checked = pic
+  local reset, apply = button(228,340,122), button(356,340,98)
+  local function current() return game and defaults() or new end
+  local function refresh(m)                           -- m = name of a message, or nil
+    local cur = current(); local bad = double(cur); msg = m; title(f,T.cap)
+    for i in pairs(bad) do if i &gt; BASIC then wide = true end end   -- never hide a problem
+    f.ClientWidth = S(wide and 940 or 470); more.Caption = wide and T.less or T.more; ijkl.Caption = T.ijkl
+    for i,l in ipairs(head) do l.Caption = T.h[(i-1)%3+1] end
+    for i,l in ipairs(act) do l.Caption = T.act[i] end
+    for i,l in ipairs(notes) do l.Caption = T.notes[i] end
+    for i,b in ipairs(btn) do b.Caption = waiting == i and T.press or show(cur[i])..(bad[i] and T.twice or ""); b.Enabled = not game end
+    quiet = true; lay.Items.clear(); for _,s in ipairs(T.lay) do lay.Items.add(s) end lay.ItemIndex = game and 0 or 1; quiet = false
+    cb.Caption = T.pic; apply.Caption = T.apply; reset.Caption = T.reset
+    apply.Enabled = not next(bad) and not waiting
+    info.Caption = m == "err" and T.err..tostring(K.err) or m and T[m] or waiting and T.ask or next(bad) and T.bad or game and T.fixed or T.idle
+  end
+  for i,a in ipairs(ACT) do
+    local x, y = 0, 72+(i-1)*34; if i &gt; BASIC then x, y = 470, 72+(i-1-BASIC)*34; if not game and new[i] ~= a[1] then wide = true end end
+    act[i] = text(16+x,y+5); text(186+x,y+5).Caption = show(a[1]); btn[i] = button(340+x,y,114)
+    btn[i].OnClick = function() waiting = i; armed = false; refresh() end
+  end
+  for i=1,3 do notes[i] = text(16,376+(i-1)*19) end
+  lay.OnChange = function() if quiet then return end game = lay.ItemIndex == 0; waiting = nil; refresh() end   -- Apply is still needed
+  more.OnClick = function() wide = not wide; waiting = nil; refresh(msg) end
+  lang.OnChange = function() T = LANG[lang.ItemIndex+1]; getSettings("X4Boost").Value["Language"] = tostring(lang.ItemIndex+1); refresh(msg) end
+  local function doApply()
+    if not next(double(new)) then keys = {table.unpack(new)} end   -- own keys are remembered while the game's own are used
+    store(keys,cb.Checked,game)
+    local ok,shown = pcall(K.apply,current(),cb.Checked); K.err = shown
+    refresh(not ok and "err" or shown and "done" or "later")
+  end
+  apply.OnClick = doApply
+  reset.OnClick = function() new = startKeys(); game = false; waiting = nil; doApply() end
+  local function take(vk)                            -- a key was pressed while the form waits for one
+    held = vk
+    if vk == 0x1B and ACT[waiting][1] ~= 0x1B then waiting = nil; refresh()   -- only the "Back" row can take Esc
+    elseif NAME[vk] then new[waiting] = vk; waiting = nil; refresh() end
+  end
+  f.KeyPreview = true
+  f.OnKeyDown = function(_,vk)                        -- a quick tap is never missed here
+    if held and not waiting then return 0 end         -- still the same press (Space or Enter would click the button again)
+    if not waiting then return vk end
+    if vk &gt;= 0x10 and vk &lt;= 0x12 then local l = 0xA0+(vk-0x10)*2; vk = isKeyPressed(l+1) and l+1 or l end   -- Shift, Ctrl, Alt: which side?
+    take(vk); return 0
+  end
+  local t = createTimer(f,false); t.Interval = 30; local n = 0
+  t.OnTimer = function()                             -- second way, for keys that Windows does not send to the form
+    if waiting then
+      local hit = isKeyPressed(0x1B) and 0x1B; if not hit then for vk in pairs(NAME) do if isKeyPressed(vk) then hit = vk break end end end
+      if not armed then armed = not hit elseif hit then take(hit) end   -- first wait until all keys are up
+    end
+    if held and not isKeyPressed(held) then held = nil end
+    n = n+1; if n % 50 == 0 then
+      local before = K.shown; pcall(K.watch); if K.shown and not before and msg == "later" then refresh("done") end end
+  end
+  f.OnClose = function() waiting = nil; return caHide end
+  K.test = {f=f,btn=btn,apply=apply,reset=reset,cb=cb,info=info,lang=lang,more=more,lay=lay,set=function(i,v) new[i] = v; waiting = nil; refresh() end}
+  K.pid = getOpenedProcessID(); install()
+  refresh(); doApply(); t.Enabled = true; f.show(); title(f,T.cap)
+end
+function K.off()
+  if K.form then K.form.destroy(); K.form = nil end
+  if K.mem and getOpenedProcessID() == K.pid and jumpsToUs() then pcall(draw,nil); pcall(grey,nil,true); hook(false) end
+  for _,g in ipairs(GREY) do g.at, g.sig = nil,nil end; K.place = nil
+  K.mem, K.nameAt, K.wait, K.drawn = nil,nil,nil,nil   -- the small block stays in the game: a key check may still be inside it
+end
+x4k.off()
+x4k.open()
+{$asm}
+
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+if x4k then x4k.off() end
+{$asm}
 </AssemblerScript>
     </CheatEntry>
     <CheatEntry>
@@ -1948,17 +2482,9 @@ unregistersymbol(x4lshown)
         </Hotkey>
       </Hotkeys>
     </CheatEntry>
-    <CheatEntry>
-      <ID>2</ID>
-      <Description>"enemy timers shortened"</Description>
-      <VariableType>4 Bytes</VariableType>
-      <Address>x4count</Address>
-    </CheatEntry>
-    <CheatEntry>
-      <ID>3</ID>
-      <Description>"animation pictures shortened"</Description>
-      <VariableType>4 Bytes</VariableType>
-      <Address>x4count+4</Address>
-    </CheatEntry>
   </CheatEntries>
+  <LuaScript>-- attach to the game by itself: now if it is running, else as soon as it starts
+if getOpenedProcessID() == 0 then local id = getProcessIDFromProcessName("RXC1.exe"); if id then openProcess(id) end end
+getAutoAttachList().add("RXC1.exe")
+</LuaScript>
 </CheatTable>
