@@ -59,7 +59,7 @@ Boost啟動時，標題畫面與讀取畫面會顯示BOOST標誌。
 
 #[Steam版] (日版/美版)
 適用於Steam的Mega Man X Legacy Collection (洛克人X 紀念合集)中的X4，已在Cheat Engine 7.7測試。
-敵人、頭目與關卡效果和BizHawk版相同(只缺海象的一個小細節)。
+敵人、頭目與關卡效果和BizHawk版相同。
 
 (1) 下載X4Boost_Steam.CT，開啟遊戲並選擇X4。
 

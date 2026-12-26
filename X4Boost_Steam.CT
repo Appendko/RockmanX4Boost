@@ -73,6 +73,9 @@ label(x4stC)
 label(x4walrus)
 label(x4wa1)
 label(x4wa2)
+label(x4wa6)
+label(x4wa7)
+label(x4wa8)
 label(x4wa3)
 label(x4wa4)
 label(x4wa5)
@@ -94,6 +97,7 @@ label(x4ocut2)
 label(x4neg1)
 label(x4oend)
 label(x4u8)
+label(x4uA)
 label(x4u9)
 label(x4u1)
 label(x4u2)
@@ -556,6 +560,31 @@ x4wa1:
   cmp ebx,00F7EB39
   jne x4wa4
 x4wa2:
+  mov edx,[01B9B140]
+  mov ebx,[edx+0000DF64]
+  add edx,00004B60
+  mov ecx,00000020
+  test ebx,ebx
+  je x4wa8
+x4wa6:
+  cmp byte ptr [edx+08],00
+  je x4wa7
+  cmp byte ptr [edx+09],23
+  jne x4wa7
+  cmp byte ptr [edx+0C],02
+  jne x4wa7
+  mov eax,[ebx+0C]
+  test eax,eax
+  je x4wa7
+  cmp dword ptr [eax+50],3F800000
+  jle x4wa7
+  mov dword ptr [eax+50],3F800000
+x4wa7:
+  add edx,000000F4
+  add ebx,00000010
+  dec ecx
+  jne x4wa6
+x4wa8:
   mov dword ptr [edi+000000D4],41800000
   cmp dword ptr [edi+000000C4],42820000
   jle x4wa3
@@ -713,6 +742,13 @@ x4oend:
   mov dword ptr [esi+00000084],00000001
   inc dword ptr [x4count]
 x4u8:
+  cmp byte ptr [edi+09],2A
+  jne x4uA
+  cmp byte ptr [edi+0D],03
+  jne x4uA
+  mov dword ptr [edi+000000C4],426C0000
+  jmp x4u4
+x4uA:
   test eax,00000040
   jne x4u2
   cmp dword ptr [edi+000000C4],00
