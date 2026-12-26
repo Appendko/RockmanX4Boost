@@ -55,6 +55,8 @@ Press CTRL-L for **lights out**: floors and walls become invisible, the far back
 
 
 ## Usage: Steam Version (JP / US)
+**Download:** [Releases](https://github.com/Appendko/RockmanX4Boost/releases) (alpha, for testers)  
+
 For Rockman X4 / Mega Man X4 in **Mega Man X Legacy Collection** on Steam. Tested with [Cheat Engine](https://www.cheatengine.org/) 7.7 and 7.1. Version 7.1 asks for administrator rights when it starts.  
 Enemies, bosses and stage effects are changed as in the BizHawk version.  
 
